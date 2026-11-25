@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,7 +11,6 @@ public class PlayerController : MonoBehaviour
     public InputAction aimActon;
     public InputAction shootAction;
     public GameObject cutleryPrefab;
-    public GameObject mermaid;
     private Rigidbody rb;
     private float jumpForce = 40;
     private float gravityModifier = 10;
@@ -47,8 +45,6 @@ public class PlayerController : MonoBehaviour
         //decreses freshness 0.3 per second. 
         freshness -= 0.3f * Time.deltaTime;
         Mathf.Max(0f, freshness);
-
-        
 
     }
 
@@ -136,11 +132,25 @@ public class PlayerController : MonoBehaviour
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Debug.Log("Mouse was clicked");
-            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-            Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f);
+            Ray cameraRay = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Vector3 targetPoint;
+            //Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f);
+        
+
+            if (Physics.Raycast(cameraRay, out RaycastHit hit, 100f))
+            {
+                targetPoint = hit.point;
+            }
+
+            else {targetPoint = cameraRay.GetPoint(100f); }
+
+            Vector3 origin = transform.position + Vector3.up * 1f;
+            Vector3 direction = (targetPoint - origin).normalized;
+            Ray playerRay = new Ray(origin, direction);
+            Debug.DrawRay(playerRay.origin, playerRay.direction * 100f, Color.red, 2f);
+
         }
     }
-    
-    
+
 
 }
