@@ -4,14 +4,13 @@ public class CutleryProjectile : MonoBehaviour
 {
     public float speed = 15f;
     private Rigidbody rb;
-    public float lifetime = 5f;
-
+    private bool hasHit = false;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         rb.linearVelocity = transform.forward * speed;
-        Destroy(gameObject, lifetime);
+        
     }
 
    
@@ -20,11 +19,21 @@ public class CutleryProjectile : MonoBehaviour
         
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision other)
     {
-        // Evita destruirse al rozar al propio jugador o un charco
-        if (!other.CompareTag("Enemy")) return;
-        // Aquí luego puedes agregar daño a enemigos si other.CompareTag("Enemy")
-        Destroy(gameObject);
+        if (other.gameObject.CompareTag("Player")) return;
+
+        rb.useGravity = true;
+
+        if (hasHit ) { return; }
+
+        hasHit = true;
+
+        if (other.gameObject.CompareTag("Enemy")) 
+        {
+            other.gameObject.TryGetComponent<EnemyTest>(out EnemyTest enemy);
+            enemy.enemyLife -= 10;
+        }
+           
     }
 }

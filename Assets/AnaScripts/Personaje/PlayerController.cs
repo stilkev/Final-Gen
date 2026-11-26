@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 
 public class PlayerController : MonoBehaviour
@@ -20,7 +21,8 @@ public class PlayerController : MonoBehaviour
     private Camera mainCam;
     public float freshness = 100;
     float contactTimer = 0; //tracks the time player is contact with Puddles.
-    public float spawnForwardOffset = 0.8f;
+    public float spawnForwardOffset = 0.8f; // this prevents prefab to be created inside player's body. 
+    public Slider freshnessSlider;
 
     private void Start()
     {
@@ -44,7 +46,13 @@ public class PlayerController : MonoBehaviour
 
         //decreses freshness 0.3 per second. 
         freshness -= 0.3f * Time.deltaTime;
-        Mathf.Max(0f, freshness);
+        freshness = Mathf.Max(0f, freshness);
+
+        //Updates freshness Bar
+        if (freshnessSlider.value != freshness)
+        {
+            freshnessSlider.value = freshness;
+        }
 
     }
 
@@ -148,6 +156,10 @@ public class PlayerController : MonoBehaviour
             Vector3 direction = (targetPoint - origin).normalized;
             Ray playerRay = new Ray(origin, direction);
             Debug.DrawRay(playerRay.origin, playerRay.direction * 100f, Color.red, 2f);
+
+            Vector3 spawnPos = origin + direction * spawnForwardOffset;
+
+            Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
 
         }
     }
