@@ -1744,6 +1744,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CamaraIsometrica
       objectReference: {fileID: 0}
+    - target: {fileID: 93832531691620271, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6104797846799739869, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
       propertyPath: target
       value: 
@@ -1798,6 +1802,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6550212896291463550, guid: 6fb352f02d346c741a20670fe1749039, type: 3}
   m_PrefabInstance: {fileID: 4623403175448888410}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1909336488
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 93832531691620271, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_Name
+      value: CamaraIsometrica (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2829051025976758803, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: orthographic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2829051025976758803, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: orthographic size
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6104797846799739869, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 509869751}
+    - target: {fileID: 6104797846799739869, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: distance
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 13.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 17.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 16.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.36299
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.12118064
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.87633586
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.2925561
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 36.922
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 225
+      objectReference: {fileID: 0}
+    - target: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
 --- !u!1 &1919955423
 GameObject:
   m_ObjectHideFlags: 0
@@ -2146,3 +2223,4 @@ SceneRoots:
   - {fileID: 316371877}
   - {fileID: 1935325514}
   - {fileID: 1629830885}
+  - {fileID: 1909336488}
