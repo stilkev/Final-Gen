@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &2577427 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6622793574755182471, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+  m_PrefabInstance: {fileID: 1909336488}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &56551176
 GameObject:
   m_ObjectHideFlags: 0
@@ -984,7 +989,7 @@ MonoBehaviour:
   cutleryPrefab: {fileID: 7929892465778939777, guid: 333abf6a8bfc9394d86df587f5523147, type: 3}
   isOnGround: 0
   isOnPuddle: 0
-  cameraTransform: {fileID: 330585546}
+  cameraTransform: {fileID: 2577427}
   freshness: 100
   spawnForwardOffset: 0.8
   freshnessSlider: {fileID: 56551178}
