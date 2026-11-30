@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class EnemyTest : MonoBehaviour
 {
-    public int enemyLife = 30;
+    public float enemyLife = 30;
     public Slider enemyLifeSlider;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

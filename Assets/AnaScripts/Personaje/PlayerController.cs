@@ -47,7 +47,6 @@ public class PlayerController : MonoBehaviour
         Walk(); //59
         Jump(); //85
         Shot(); //138
-        Interact(); //168
 
         //decreses freshness 0.3 per second. 
         freshness -= 0.3f * Time.deltaTime;
@@ -167,13 +166,6 @@ public class PlayerController : MonoBehaviour
             Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
 
         }
-    }
-
-    void Interact ()
-    {
-        //if player is near to the Faucet and press E, then puddles come up. 
-
-        
     }
 
     private void OnTriggerEnter (Collider other)

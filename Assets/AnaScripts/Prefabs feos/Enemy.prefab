@@ -390,7 +390,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08314bcfc534b7448a95acf572db695b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BillBoard
-  cam: {fileID: 0}
 --- !u!1 &7093215319183198621
 GameObject:
   m_ObjectHideFlags: 0
@@ -404,7 +403,7 @@ GameObject:
   - component: {fileID: 5776139585170053747}
   - component: {fileID: 6626996190309848515}
   - component: {fileID: 7797068801046392500}
-  - component: {fileID: 7460426153592560498}
+  - component: {fileID: 6634704316005709488}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -521,19 +520,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTest
   enemyLife: 30
   enemyLifeSlider: {fileID: 8381486922664814012}
---- !u!114 &7460426153592560498
-MonoBehaviour:
+--- !u!54 &6634704316005709488
+Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7093215319183198621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08314bcfc534b7448a95acf572db695b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BillBoard
-  cam: {fileID: 0}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &3745039081666630188
 PrefabInstance:
   m_ObjectHideFlags: 0

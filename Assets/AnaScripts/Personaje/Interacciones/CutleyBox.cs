@@ -8,13 +8,14 @@ public class CutleyBox : MonoBehaviour
     public int initialSpoons = 3;
     public int initialForks = 5;
     public int initialKnives = 4;
-    private bool playerIsNear = false;
+    public bool playerIsNear = false;
     private List<string> cutleryCount = new List<string>();
+    public  PlayerController player;
 
 
     void Start()
     {
-        for (int i = 0; i < initialKnives; i++) cutleryCount.Add("Knife");
+        for (int i = 0; i < initialKnives; i++) cutleryCount.Add("Knive");
         for (int i = 0; i < initialForks; i++) cutleryCount.Add("Fork");
         for (int i = 0; i < initialSpoons; i++) cutleryCount.Add("Spoon");
     }
@@ -25,29 +26,42 @@ public class CutleyBox : MonoBehaviour
 
         if (playerIsNear && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            GiveRandoCutlery();
+            GiveRandomCutlery();
         }
 
     }
 
-    private void OnCollisionEnter(Collision other)
+    private void OnTriggerEnter(Collider other)
     {
         if (!other.gameObject.CompareTag("Player")) return;
         
+        player = other.GetComponent<PlayerController>();
         playerIsNear = true;
+        
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            player = null;
+            playerIsNear = false;
+        }
+    }
+
+    void GiveRandomCutlery()
+    {
         if (cutleryCount.Count == 0)
         {
             Debug.Log("No quedan cubiertos en la caja.");
             return;
         }
-        other.gameObject.TryGetComponent<PlayerController>(out PlayerController player);
-
         int randomIndex = Random.Range(0, cutleryCount.Count);
         string chosenCutlery = cutleryCount[randomIndex];
         // 2. Sumar el arma elegida al PlayerController
         switch (chosenCutlery)
         {
-            case "Knife":
+            case "Knive":
                 player.knive++;
                 break;
             case "Fork":
@@ -59,18 +73,5 @@ public class CutleyBox : MonoBehaviour
         }
 
         cutleryCount.RemoveAt(randomIndex);
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            playerIsNear = false;
-        }
-    }
-
-    void GiveRandoCutlery()
-    {
-
     }
 }

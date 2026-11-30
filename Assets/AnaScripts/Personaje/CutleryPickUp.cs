@@ -5,40 +5,40 @@ public class CutleryPickup : MonoBehaviour
     public enum CutleryType
     {
         Fork,
-        Knife,
+        Knive,
         Spoon
     }
     public CutleryType cutleryType; // Menú desplegable en el Inspector
-    private PlayerController playerNear;
-    private void OnTriggerEnter(Collider other)
+    public PlayerController player;
+    private void OnCollisionEnter(Collision collision)
     {
-        if (other.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player"))
         {
-            playerNear = other.GetComponent<PlayerController>();
+            player = collision.gameObject.GetComponentInParent<PlayerController>();
         }
     }
-    private void OnTriggerExit(Collider other)
+    private void OnCollisionExit(Collision collision)
     {
-        if (other.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player"))
         {
-            playerNear = null;
+            player = null;
         }
     }
     private void Update()
     {
-        if (playerNear == null) return;
+        if (player == null) return;
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
             switch (cutleryType)
             {
                 case CutleryType.Fork:
-                    playerNear.forks += 1;
+                    player.forks += 1;
                     break;
-                case CutleryType.Knife:
-                    playerNear.knive += 1;
+                case CutleryType.Knive:
+                    player.knive += 1;
                     break;
                 case CutleryType.Spoon:
-                    playerNear.spoons += 1;
+                    player.spoons += 1;
                     break;
             }
             Destroy(gameObject);
