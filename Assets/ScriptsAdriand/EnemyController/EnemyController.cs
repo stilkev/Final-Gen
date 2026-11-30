@@ -36,7 +36,11 @@ public class EnemyController : MonoBehaviour
     {
         Debug.Log($"{name} murió");
         IsDead = true;
-
+        if (WaveManager.Instance != null)
+        {
+           WaveManager.Instance.OnEnemyDied(); 
+        }
+        
         if(movement != null)
         {
             movement.enabled = false;

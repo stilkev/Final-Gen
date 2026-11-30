@@ -29,7 +29,10 @@ public class EnemyChase : MonoBehaviour
     }
 
     protected virtual Vector3 GetTarget() => player.position; 
-
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        agent.speed = speed * multiplier;
+    }
 
     // Update is called once per frame
 
