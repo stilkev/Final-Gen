@@ -40,8 +40,8 @@ public abstract class EnemyAttack : MonoBehaviour
     // Pública y estática para que la use también la capa de cebolla
     public static void ApplyDamage(PlayerController target, float amount)
     {   
-        Debug.Log($"Daño: -{amount}  |  Frescura: {target.freshness:F1}");
         if (target == null || Time.time < playerInvulnerableUntil) return;
+        Debug.Log($"Daño: -{amount}  |  Frescura: {target.freshness:F1}");
         playerInvulnerableUntil = Time.time + InvulnerabilityTime;
         target.freshness = Mathf.Max(target.freshness - amount, 0f);
     }

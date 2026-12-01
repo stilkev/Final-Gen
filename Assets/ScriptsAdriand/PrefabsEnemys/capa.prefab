@@ -154,5 +154,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OnionLayer
   speed: 8
-  damage: 36
+  damage: 5
   lifetime: 4
