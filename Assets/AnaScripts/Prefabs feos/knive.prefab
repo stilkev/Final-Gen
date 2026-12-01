@@ -14,8 +14,9 @@ GameObject:
   - component: {fileID: 1406719682392984818}
   - component: {fileID: 8538167085714516647}
   - component: {fileID: -239832858779860543}
+  - component: {fileID: 7110362723252898787}
   m_Layer: 0
-  m_Name: cutlery
+  m_Name: knive
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.16094, y: -0, z: 0.61839}
-  m_LocalScale: {x: 0.22, y: 0.14666666, z: 1.3786666}
+  m_LocalScale: {x: 0.35, y: 0.23333333, z: 2.1933334}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -153,4 +154,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c44fa70dba060e4da8a07cb781c1d63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutleryProjectile
-  speed: 15
+  damage: 20
+--- !u!114 &7110362723252898787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7929892465778939777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7313f70f4c479c64d96c7d9d0e1136a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutleryPickup
+  cutleryType: 1

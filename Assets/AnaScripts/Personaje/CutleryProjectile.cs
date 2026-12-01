@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class CutleryProjectile : MonoBehaviour
 {
-    public float speed = 15f;
+    private float speed = 60f;
     private Rigidbody rb;
     private bool hasHit = false;
+    public int damage;
 
     void Start()
     {
@@ -32,8 +33,7 @@ public class CutleryProjectile : MonoBehaviour
         if (other.gameObject.CompareTag("Enemy")) 
         {
             other.gameObject.TryGetComponent<EnemyTest>(out EnemyTest enemy);
-            enemy.enemyLife -= 10;
+            enemy.enemyLife -= damage;
         }
-           
     }
 }

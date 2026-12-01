@@ -9,11 +9,11 @@ public class PlayerController : MonoBehaviour
     private float turnSpeed = 720f;
     public InputAction walkAction;
     public InputAction jumpAction;
-    public InputAction aimActon;
+    public InputAction InteractAction;
     public InputAction shootAction;
     public GameObject cutleryPrefab;
     private Rigidbody rb;
-    private float jumpForce = 40;
+    private float jumpForce = 50;
     private float gravityModifier = 10;
     public bool isOnGround;
     public bool isOnPuddle;
@@ -21,8 +21,12 @@ public class PlayerController : MonoBehaviour
     private Camera mainCam;
     public float freshness = 100;
     float contactTimer = 0; //tracks the time player is contact with Puddles.
-    public float spawnForwardOffset = 0.8f; // this prevents prefab to be created inside player's body. 
+    private float spawnForwardOffset = 5; // this prevents prefab to be created inside player's body. 
     public Slider freshnessSlider;
+    public GameObject puddles;
+    public int spoons = 0;
+    public int forks = 0;
+    public int knive = 0;
 
     private void Start()
     {
@@ -31,7 +35,7 @@ public class PlayerController : MonoBehaviour
         walkAction.Enable();
         jumpAction.Enable();
         Physics.gravity *= gravityModifier;
-        aimActon.Enable();
+        InteractAction.Enable();
         shootAction.Enable();
 
         mainCam = cameraTransform.GetComponent<Camera>();
@@ -40,9 +44,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        Walk();
-        Jump();
-        Shot();
+        Walk(); //59
+        Jump(); //85
+        Shot(); //138
 
         //decreses freshness 0.3 per second. 
         freshness -= 0.3f * Time.deltaTime;
@@ -161,6 +165,16 @@ public class PlayerController : MonoBehaviour
 
             Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
 
+        }
+    }
+
+    private void OnTriggerEnter (Collider other)
+    {
+        if ((other.gameObject.name == "FaucetColider") && InteractAction.triggered)
+        {
+            Vector3 newPos = puddles.transform.position;
+            newPos.y = -0.32f;
+            puddles.transform.position = newPos;
         }
     }
 
