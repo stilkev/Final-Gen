@@ -2,21 +2,13 @@ using UnityEngine;
 
 public class FireDamage : MonoBehaviour
 {
+    //fire damage.
     private float damage = 2.5f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    //Checks if player or enemy are coliding with fire. 
     private void OnTriggerStay(Collider other)
     {
+        // if it is the enemy, reduces enemy's life.
         if (other.CompareTag("Enemy"))
         {
             EnemyTest enemy = other.GetComponentInParent<EnemyTest>();
@@ -25,6 +17,8 @@ public class FireDamage : MonoBehaviour
                 enemy.enemyLife = Mathf.Max(0f, enemy.enemyLife - damage * Time.deltaTime);
             }
         }
+
+        // if it is the player, reduces player's freshness. 
         if (other.CompareTag("Player"))
         {
             PlayerController player = other.GetComponentInParent<PlayerController>();

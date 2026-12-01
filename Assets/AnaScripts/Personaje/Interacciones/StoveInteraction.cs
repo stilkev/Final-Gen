@@ -4,21 +4,21 @@ using System.Collections;
 
 public class StoveInteraction : MonoBehaviour
 {
+    //Game object that will reflect fire.
     public GameObject fire;
     private bool playerIsNear = false;
-    private Coroutine turnOffCoroutine;
+    private Coroutine turnOffCoroutine; //timer to turn off the stove. 
 
+    //Checks if player is near.
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             playerIsNear = true;
         }
-        if (playerIsNear && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-
-        }
     }
+
+    //checks if player has gone. 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -26,6 +26,8 @@ public class StoveInteraction : MonoBehaviour
             playerIsNear = false;
         }
     }
+
+    //Enable fire Game Object if player is near and E key is pressed. 
     private void Update()
     {
 
@@ -40,6 +42,7 @@ public class StoveInteraction : MonoBehaviour
         }
     }
 
+    // corutine 
     IEnumerator TurnOffStove()
     {
         yield return new WaitForSeconds(7);
