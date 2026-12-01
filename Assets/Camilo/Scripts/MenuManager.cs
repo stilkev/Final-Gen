@@ -1,8 +1,12 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour
 {
+    [Header("Audio Manager")]
+    [SerializeField] private MenuAudioManager menuAudio;
+
     [Header("Menus")]
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject creditsMenu;
@@ -27,26 +31,45 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
+        RegisterButtons();
+        InitializeMenu();
+    }
+
+    private void RegisterButtons()
+    {
         buttonPlay.onClick.AddListener(PlayGame);
         buttonOptions.onClick.AddListener(ShowOptionsMenu);
         buttonCredits.onClick.AddListener(ShowCreditsMenu);
+
         returnCreditsButton.onClick.AddListener(ShowMainMenu);
+
         if (returnOptionsButton != null)
         {
             returnOptionsButton.onClick.AddListener(ShowMainMenu);
         }
+
         soundOptionsButton.onClick.AddListener(ShowSoundPanel);
         informationOptionsButton.onClick.AddListener(ShowInformationPanel);
-        ShowMainMenu();
+    }
+
+    private void InitializeMenu()
+    {
+        creditsMenu.SetActive(false);
+        optionsMenu.SetActive(false);
+        mainMenu.SetActive(true);
     }
 
     public void PlayGame()
     {
+        menuAudio?.PlayStart();
+
         Debug.Log("Juego iniciando");
     }
 
     public void ShowMainMenu()
     {
+        menuAudio?.PlayBack();
+
         creditsMenu.SetActive(false);
         optionsMenu.SetActive(false);
         mainMenu.SetActive(true);
@@ -54,6 +77,8 @@ public class MenuManager : MonoBehaviour
 
     public void ShowCreditsMenu()
     {
+        menuAudio?.PlayClick();
+
         mainMenu.SetActive(false);
         optionsMenu.SetActive(false);
         creditsMenu.SetActive(true);
@@ -61,21 +86,57 @@ public class MenuManager : MonoBehaviour
 
     public void ShowOptionsMenu()
     {
+        menuAudio?.PlayClick();
+
         mainMenu.SetActive(false);
         creditsMenu.SetActive(false);
         optionsMenu.SetActive(true);
-        ShowSoundPanel();
+
+        ActivateSoundPanel();
     }
 
     public void ShowSoundPanel()
+    {
+        menuAudio?.PlayClick();
+
+        ActivateSoundPanel();
+    }
+
+    public void ShowInformationPanel()
+    {
+        menuAudio?.PlayClick();
+
+        soundPanel.SetActive(false);
+        informationPanel.SetActive(true);
+    }
+
+    private void ActivateSoundPanel()
     {
         informationPanel.SetActive(false);
         soundPanel.SetActive(true);
     }
 
-    public void ShowInformationPanel()
+    private void OnDestroy()
     {
-        soundPanel.SetActive(false);
-        informationPanel.SetActive(true);
+        if (buttonPlay != null)
+            buttonPlay.onClick.RemoveListener(PlayGame);
+
+        if (buttonOptions != null)
+            buttonOptions.onClick.RemoveListener(ShowOptionsMenu);
+
+        if (buttonCredits != null)
+            buttonCredits.onClick.RemoveListener(ShowCreditsMenu);
+
+        if (returnCreditsButton != null)
+            returnCreditsButton.onClick.RemoveListener(ShowMainMenu);
+
+        if (returnOptionsButton != null)
+            returnOptionsButton.onClick.RemoveListener(ShowMainMenu);
+
+        if (soundOptionsButton != null)
+            soundOptionsButton.onClick.RemoveListener(ShowSoundPanel);
+
+        if (informationOptionsButton != null)
+            informationOptionsButton.onClick.RemoveListener(ShowInformationPanel);
     }
 }
