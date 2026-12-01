@@ -3,13 +3,10 @@ using UnityEngine.AI;
 using UnityEngine.InputSystem; 
 public class EnemyController : MonoBehaviour
 {
-     [SerializeField] public  float enemyLife = 30f;
+     [SerializeField] protected float enemyLife = 30f;
     [SerializeField] float destroyDelay = 1f;
-    [Tooltip("Si el enemigo cae por debajo de esta altura muere y cuenta como eliminado")]
-    [SerializeField] float killY = -20f;
 
     public bool IsDead{get; protected set;}
-    public float EnemyLife => enemyLife;
     EnemyChase movement;
     EnemyAttack attack;
     NavMeshAgent agent; 
@@ -20,7 +17,7 @@ public class EnemyController : MonoBehaviour
         movement = GetComponent<EnemyChase>();
         attack = GetComponent<EnemyAttack>();
         agent = GetComponent<NavMeshAgent>();
-        col = GetComponentInChildren<Collider>();
+        col = GetComponent<Collider>();
     }
 
     public virtual void TakeDamage(float damage)
@@ -69,14 +66,7 @@ public class EnemyController : MonoBehaviour
 
     private void Update()
     {
-        // Se cayó del mapa: muere y cuenta como eliminado para la oleada
-        if (!IsDead && transform.position.y < killY)
-        {
-            Die();
-            return;
-        }
-
-        if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
+        if(Keyboard.current.kKey.wasPressedThisFrame)
         {
             TakeDamage(10f);
         }

@@ -9,7 +9,7 @@ public class WaveManager : MonoBehaviour
     [SerializeField] WaveData[] waves;
     [SerializeField] Transform[] spawnPoints;
     [SerializeField] float pauseBetweenWaves = 15f;
-    [SerializeField] float warningTime = 1.5f;
+    [SerializeField] float warningTime = 1f;
     [SerializeField] Fridge fridge;
     
 

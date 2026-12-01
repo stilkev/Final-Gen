@@ -16,7 +16,6 @@ GameObject:
   - component: {fileID: 3353977994849507100}
   - component: {fileID: 6310547820430685603}
   - component: {fileID: 2725711629703302232}
-  - component: {fileID: 7351840926514372011}
   m_Layer: 0
   m_Name: tomate
   m_TagString: Enemy
@@ -133,7 +132,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TomateMovement
   speed: 3
   repathInterval: 0.25
-  attackRange: 3
+  attackRange: 2
 --- !u!114 &3353977994849507100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,16 +145,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bb7615d668323940a330bc9a90a608d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TomateAttack
-  damage: 12
-  cooldown: 2.5
+  damage: 10
+  cooldown: 2
   range: 3
   windup: 0.5
   hitRadius: 1
   groundMask:
     serializedVersion: 2
-    m_Bits: 1
-  warningIndicatorPrefab: {fileID: 2417274904758486437, guid: 910839c4065ea954181aed05eec5fc90, type: 3}
-  juiceStainPrefab: {fileID: 4206761887696772, guid: a3c5f5d3e484b284dbab5a43c32770f2, type: 3}
+    m_Bits: 0
+  warningIndicatorPrefab: {fileID: 0}
+  juiceStainPrefab: {fileID: 0}
 --- !u!195 &6310547820430685603
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -166,7 +165,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3
+  m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -198,18 +197,3 @@ MonoBehaviour:
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
---- !u!114 &7351840926514372011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8152991611174300439}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6501783b953d7f54d93c50e7e74474e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  enemyLife: 30
-  destroyDelay: 1
-  killY: -20

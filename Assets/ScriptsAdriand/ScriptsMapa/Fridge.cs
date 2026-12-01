@@ -1,6 +1,9 @@
 using System;
 using System.Collections;
+using System.Threading;
 using TMPro;
+using Unity.VisualScripting;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 public class Fridge : MonoBehaviour
 {
@@ -11,17 +14,12 @@ public class Fridge : MonoBehaviour
     [SerializeField] GameObject victoryPanel;
     [SerializeField] AudioSource warningSound;
     [SerializeField] Color warningColor = Color.red; 
-    [SerializeField] float warningDuration = 1.5f;
-    [SerializeField] float shakeStrength = 0.05f;
 
     Color originalColor; 
     Vector3 originalPos;
     void Awake()
     {
-        if (fridgeRenderer != null)
-        {
-            originalColor = fridgeRenderer.material.color;
-        }
+        originalColor = fridgeRenderer.material.color;
         originalPos = transform.position; 
         if(victoryPanel != null)
         {
@@ -32,7 +30,6 @@ public class Fridge : MonoBehaviour
     public void ShowWave(int number, int total)
     {
         StopAllCoroutines();
-        ResetWarning();
         waveText.text = $"Oleada {number}/{total}";
     }
 
@@ -53,39 +50,27 @@ public class Fridge : MonoBehaviour
 
     public void WarnPulse()
     {
-        StartCoroutine(Warn(warningDuration));
+        StartCoroutine(Warn(1f)); 
     }
 
     IEnumerator Warn(float duration)
     {
-        if (warningSound != null)
+        if(warningSound != null )
         {
             warningSound.Play();
         }
         float t = 0f;
 
-        while (t < duration)
+        while(t > duration)
         {
             t += Time.deltaTime;
-            transform.position = originalPos + UnityEngine.Random.insideUnitSphere * shakeStrength;
-            if (fridgeRenderer != null)
-            {
-                float pulse = Mathf.PingPong(t * 4f, 1f);
-                fridgeRenderer.material.color = Color.Lerp(originalColor, warningColor, pulse);
-            }
+            transform.position = originalPos + UnityEngine.Random.insideUnitSphere * 0.03f;
+            fridgeRenderer.material.color = Color.Lerp(warningColor, originalColor, t / duration);
             yield return null;
         }
 
-        ResetWarning();
-    }
-
-    void ResetWarning()
-    {
         transform.position = originalPos;
-        if (fridgeRenderer != null)
-        {
-            fridgeRenderer.material.color = originalColor;
-        }
+        fridgeRenderer.material.color = originalColor;
     }
 
     public void Open()

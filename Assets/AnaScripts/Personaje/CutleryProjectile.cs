@@ -32,7 +32,7 @@ public class CutleryProjectile : MonoBehaviour
 
         if (other.gameObject.CompareTag("Enemy")) 
         {
-            other.gameObject.TryGetComponent<EnemyController>(out EnemyController enemy);
+            other.gameObject.TryGetComponent<EnemyTest>(out EnemyTest enemy);
             enemy.enemyLife -= damage;
         }
     }

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveData
   pulses:
   - enemies:
-    - {fileID: 129594574854836129, guid: adb8b3906bc0f964686636d2c523d186, type: 3}
+    - {fileID: 2699804724889051543, guid: 84eab938a9e1edb47bcec20f9deb4d9a, type: 3}
     delayBefore: 2
   maxAlive: 4
   speedMultiplier: 1
