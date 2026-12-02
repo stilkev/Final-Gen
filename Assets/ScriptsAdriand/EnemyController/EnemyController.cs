@@ -3,7 +3,9 @@ using UnityEngine.AI;
 using UnityEngine.InputSystem; 
 public class EnemyController : MonoBehaviour
 {
-     [SerializeField] public  float enemyLife = 30f;
+
+    [SerializeField] public float enemyLife = 30f;
+
     [SerializeField] float destroyDelay = 1f;
     [Tooltip("Si el enemigo cae por debajo de esta altura muere y cuenta como eliminado")]
     [SerializeField] float killY = -20f;

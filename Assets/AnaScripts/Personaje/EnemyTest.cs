@@ -3,17 +3,15 @@ using UnityEngine.UI;
 
 public class EnemyTest : MonoBehaviour
 {
+    //Initial life
     public float enemyLife = 30;
-    public Slider enemyLifeSlider;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
+    //Slider linked to enemy's life. 
+    public Slider enemyLifeSlider;
+
     void Update()
     {
+        //if the value on enemy's slider is different from current enemy's life, update the value. 
         if (enemyLifeSlider.value != enemyLife)
         {
             enemyLifeSlider.value = enemyLife;

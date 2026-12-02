@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 
 public class PlayerController : MonoBehaviour
@@ -11,7 +12,10 @@ public class PlayerController : MonoBehaviour
     public InputAction jumpAction;
     public InputAction InteractAction;
     public InputAction shootAction;
-    public GameObject cutleryPrefab;
+    private GameObject cutleryPrefab;
+    public GameObject forkPrefab;
+    public GameObject spoonPrefab;
+    public GameObject knivePrefab;
     private Rigidbody rb;
     private float jumpForce = 50;
     private float gravityModifier = 10;
@@ -27,6 +31,7 @@ public class PlayerController : MonoBehaviour
     public int spoons = 0;
     public int forks = 0;
     public int knive = 0;
+    private int selectedCutlery = 0; // 0 = Fork, 1 = Knife, 2 = Spoon
 
     private void Start()
     {
@@ -141,42 +146,57 @@ public class PlayerController : MonoBehaviour
 
     void Shot()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (!Mouse.current.leftButton.wasPressedThisFrame) return;
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+        if (cutleryPrefab == null) return;
+        Debug.Log("Mouse was clicked");
+        Ray cameraRay = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+        Vector3 targetPoint;
+        if (Physics.Raycast(cameraRay, out RaycastHit hit, 100f))
         {
-            Debug.Log("Mouse was clicked");
-            Ray cameraRay = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-            Vector3 targetPoint;
-            //Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f);
-        
-
-            if (Physics.Raycast(cameraRay, out RaycastHit hit, 100f))
-            {
-                targetPoint = hit.point;
-            }
-
-            else {targetPoint = cameraRay.GetPoint(100f); }
-
-            Vector3 origin = transform.position + Vector3.up * 1f;
-            Vector3 direction = (targetPoint - origin).normalized;
-            Ray playerRay = new Ray(origin, direction);
-            Debug.DrawRay(playerRay.origin, playerRay.direction * 100f, Color.red, 2f);
-
-            Vector3 spawnPos = origin + direction * spawnForwardOffset;
-
-            Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
-
+            targetPoint = hit.point;
         }
+        else
+        {
+            targetPoint = cameraRay.GetPoint(100f);
+        }
+        Vector3 origin = transform.position + Vector3.up * 1f;
+        Vector3 direction = (targetPoint - origin).normalized;
+        Ray playerRay = new Ray(origin, direction);
+        Debug.DrawRay(playerRay.origin, playerRay.direction * 100f, Color.red, 2f);
+        Vector3 spawnPos = origin + direction * spawnForwardOffset;
+        // 1. Dispara primero
+        Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
+        // 2. Resta 1 después de haber disparado
+        CutleryDecress();
     }
 
-    private void OnTriggerEnter (Collider other)
+    public void SelectWeapon(int weaponIndex)
     {
-        if ((other.gameObject.name == "FaucetColider") && InteractAction.triggered)
-        {
-            Vector3 newPos = puddles.transform.position;
-            newPos.y = -0.32f;
-            puddles.transform.position = newPos;
-        }
+        selectedCutlery = weaponIndex;
+        if (weaponIndex == 0) cutleryPrefab = forkPrefab;
+        else if (weaponIndex == 1) cutleryPrefab = knivePrefab;
+        else if (weaponIndex == 2) cutleryPrefab = spoonPrefab;
     }
 
+    void CutleryDecress ()
+    {
+        switch (selectedCutlery) 
+        {
+            case 0:
+                forks--;
+                if (forks <= 0) cutleryPrefab = null;
+                break;
 
+            case 1:
+                knive--;
+                if (knive <= 0) cutleryPrefab = null;
+                break;
+
+            case 2:
+                spoons--;
+                if (spoons <= 0) cutleryPrefab = null;
+                break;
+        }
+    }
 }
