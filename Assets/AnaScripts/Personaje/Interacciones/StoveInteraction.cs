@@ -4,6 +4,9 @@ using System.Collections;
 
 public class StoveInteraction : MonoBehaviour
 {
+    //HUD references:
+    public GameObject stoveInteractionUI;
+
     //Game object that will reflect fire.
     public GameObject fire;
     private bool playerIsNear = false;
@@ -40,6 +43,8 @@ public class StoveInteraction : MonoBehaviour
             }
             turnOffCoroutine = StartCoroutine(TurnOffStove()); ;
         }
+        
+        stoveInteractionUI.SetActive(playerIsNear);
     }
 
     // corutine 

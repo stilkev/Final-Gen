@@ -1,7 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class FaucetInteract : MonoBehaviour
+
 {
+    //HUD references:
+    public GameObject faucetInteractionUI;
+
     public GameObject puddles; //Game Object with puddles to show. 
     public float targetY = -0.32f; // on this Y, puddles will be shown.
     private bool playerIsNear = false;
@@ -34,5 +38,8 @@ public class FaucetInteract : MonoBehaviour
             newPos.y = targetY;
             puddles.transform.position = newPos;
         }
+
+        //shows interact message if player is near.
+        faucetInteractionUI.SetActive(playerIsNear);
     }
 }
