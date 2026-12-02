@@ -3,7 +3,7 @@ using UnityEngine.AI;
 using UnityEngine.InputSystem; 
 public class EnemyController : MonoBehaviour
 {
-     [SerializeField] protected float enemyLife = 30f;
+    [SerializeField] public float enemyLife = 30f;
     [SerializeField] float destroyDelay = 1f;
 
     public bool IsDead{get; protected set;}
