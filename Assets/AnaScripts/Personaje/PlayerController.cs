@@ -6,54 +6,69 @@ using UnityEngine.EventSystems;
 
 public class PlayerController : MonoBehaviour
 {
+    //Player stats 
+    public float freshness = 100;
     private float speed = 5f;
     private float turnSpeed = 720f;
-    public InputAction walkAction;
-    public InputAction jumpAction;
-    public InputAction InteractAction;
-    public InputAction shootAction;
-    private GameObject cutleryPrefab;
-    public GameObject forkPrefab;
-    public GameObject spoonPrefab;
-    public GameObject knivePrefab;
-    private Rigidbody rb;
     private float jumpForce = 50;
     private float gravityModifier = 10;
+    private float throwCooldown = 0.8f;           //Time player has to wait until next throw. 
+    private float nextShootTime = 0f;             //moment player will be able to shoot again. 
+
+    public Slider freshnessSlider; //Slider referenced to show player's freshness. 
+
+    //player actions
+    public InputAction walkAction;
+    public InputAction jumpAction;
+
+    //Game Object references. 
+    private GameObject cutleryPrefab; // we will store chosen cutlery in cutlery prefab.
+    public GameObject forkPrefab; 
+    public GameObject spoonPrefab;
+    public GameObject knivePrefab;
+
+    //This bools will hep us to check if player is on ground or puddles, so they can jump or restores freshness. 
     public bool isOnGround;
     public bool isOnPuddle;
-    public Transform cameraTransform;
-    private Camera mainCam;
-    public float freshness = 100;
+
     float contactTimer = 0; //tracks the time player is contact with Puddles.
-    private float spawnForwardOffset = 5; // this prevents prefab to be created inside player's body. 
-    public Slider freshnessSlider;
-    public GameObject puddles;
+
+    //Camera we will use for reference for player's movement. 
+    public Transform cameraTransform;
+
+    //Cutlery inventory
     public int spoons = 0;
     public int forks = 0;
     public int knive = 0;
-    private int selectedCutlery = 0; // 0 = Fork, 1 = Knife, 2 = Spoon
+    private int selectedCutlery = 0; // 0 = Fork, 1 = Knife, 2 = Spoon  This will help us to know which cutlery player wants to shoot.
 
+    //Stores player's rigid body.
+    private Rigidbody rb;
+
+    // this prevents prefab to be created inside player's body. 
+    private float spawnForwardOffset = 5; 
+  
     private void Start()
-    {
-
+    {   
         rb = GetComponent<Rigidbody>();
+        Physics.gravity *= gravityModifier;
+
+        //Enable player's actions seated on Unity.
         walkAction.Enable();
         jumpAction.Enable();
-        Physics.gravity *= gravityModifier;
-        InteractAction.Enable();
-        shootAction.Enable();
-
-        mainCam = cameraTransform.GetComponent<Camera>();
-
     }
 
     void Update()
     {
-        Walk(); //59
-        Jump(); //85
-        Shot(); //138
+        Freshness(); //Line 67
+        Walk(); //Line 80 
+        Jump(); //Line 106
+        Shoot(); //Line 161
+    }
 
-        //decreses freshness 0.3 per second. 
+    void Freshness ()
+    {
+        //decreases freshness 0.3 per second. 
         freshness -= 0.3f * Time.deltaTime;
         freshness = Mathf.Max(0f, freshness);
 
@@ -62,14 +77,13 @@ public class PlayerController : MonoBehaviour
         {
             freshnessSlider.value = freshness;
         }
-
     }
 
     void Walk()
     {
         Vector2 input = walkAction.ReadValue<Vector2>();
 
-        //Get the axes from camera.
+        //Get directions from camera.
         Vector3 camForward = cameraTransform.forward;
         Vector3 camRight = cameraTransform.right;
         camForward.y = 0f;
@@ -78,7 +92,7 @@ public class PlayerController : MonoBehaviour
         //combines input and camera direction.
         Vector3 direction = camForward * input.y + camRight * input.x;
 
-        //move and rotate player. 
+        //moves and rotates player. 
         if (direction.sqrMagnitude > 0)
         {
             // Moves player.
@@ -93,6 +107,7 @@ public class PlayerController : MonoBehaviour
 
     void Jump()
     {
+        //Jump if player is touching ground and spacebar is pressed.
         if (isOnGround && jumpAction.triggered)
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
@@ -109,6 +124,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    //checks if player remains on puddles. 
     private void OnTriggerStay(Collider other)
     {
         PuddleStay(other);
@@ -127,31 +143,45 @@ public class PlayerController : MonoBehaviour
         //if player stays there for more than 2 seconds, restores freshness and destroys puddle. 
         if (contactTimer > 2)
         {
-            freshness = Mathf.Min(freshness + 25, 100);
+            freshness = Mathf.Min(freshness + 25, 100); //prevents freshness from exceed 100.
             contactTimer = 0f;
             isOnPuddle = false;
             Destroy(other.gameObject);
         }
     }
 
+    //check if player left the puddle before 2 seconds. 
     private void OnTriggerExit(Collider other)
     {
         if (!other.CompareTag("Puddle")) return;
 
         isOnPuddle = false;
-
     }
 
     //SHOOOOOOOOOOOOOOOOOOOOOOOOT
 
-    void Shot()
+    void Shoot()
     {
+        //if left click wasn't press, do not continue. 
         if (!Mouse.current.leftButton.wasPressedThisFrame) return;
+
+        //if player is in cooldown, return.
+        if(Time.time < nextShootTime) return;
+
+        //prevents from shoot if player clicks on any UI object. 
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+
+        //If there is no prefab to throw, return. 
         if (cutleryPrefab == null) return;
         Debug.Log("Mouse was clicked");
+
+        //creates a ray from camera to player's click. 
         Ray cameraRay = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+        //Final point to throw prefab.
         Vector3 targetPoint;
+
+        //if ray hits a gameobject within 100f, stores that in targetPoint. 
         if (Physics.Raycast(cameraRay, out RaycastHit hit, 100f))
         {
             targetPoint = hit.point;
@@ -160,26 +190,31 @@ public class PlayerController : MonoBehaviour
         {
             targetPoint = cameraRay.GetPoint(100f);
         }
+
+        //stores the origin = player's position with 1f offset. 
         Vector3 origin = transform.position + Vector3.up * 1f;
+
+        //Create a vector with magnitude 1 to maintain the direction.
         Vector3 direction = (targetPoint - origin).normalized;
+
+        //Creates a ray to verify prefab path once it is shoot.
         Ray playerRay = new Ray(origin, direction);
         Debug.DrawRay(playerRay.origin, playerRay.direction * 100f, Color.red, 2f);
+
+        //Creates vector which we will use to spawn prefab with the offset created at beginning.
         Vector3 spawnPos = origin + direction * spawnForwardOffset;
-        // 1. Dispara primero
+
+        //shoots.
         Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
-        // 2. Resta 1 después de haber disparado
-        CutleryDecress();
+
+        //starts cooldown for next shoot.
+        nextShootTime = Time.time + throwCooldown;
+
+        // decreases cutlery inventory. 
+        CutleryDecrease();
     }
 
-    public void SelectWeapon(int weaponIndex)
-    {
-        selectedCutlery = weaponIndex;
-        if (weaponIndex == 0) cutleryPrefab = forkPrefab;
-        else if (weaponIndex == 1) cutleryPrefab = knivePrefab;
-        else if (weaponIndex == 2) cutleryPrefab = spoonPrefab;
-    }
-
-    void CutleryDecress ()
+    void CutleryDecrease ()
     {
         switch (selectedCutlery) 
         {
@@ -198,5 +233,14 @@ public class PlayerController : MonoBehaviour
                 if (spoons <= 0) cutleryPrefab = null;
                 break;
         }
+    }
+
+    //based on weaponIndex, choose cutlery prefab. 
+    public void SelectWeapon(int weaponIndex)
+    {
+        selectedCutlery = weaponIndex;
+        if (weaponIndex == 0) cutleryPrefab = forkPrefab;
+        else if (weaponIndex == 1) cutleryPrefab = knivePrefab;
+        else if (weaponIndex == 2) cutleryPrefab = spoonPrefab;
     }
 }

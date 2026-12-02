@@ -2,10 +2,16 @@ using UnityEngine;
 
 public class CutleryProjectile : MonoBehaviour
 {
+    //Range, prefab will be throw. 
+    private float maxRange = 10f;
+
+    // Whit this vector, we can track cutlery's position.
+    private Vector3 startPos;
+
     //speed which cutlery will be throw.
     private float speed = 60f;
 
-    //get acces to cutlery's rigid Body. 
+    //get access to cutlery's rigid Body. 
     private Rigidbody rb;
 
     //checks if cutlery has hit enemy, if yes, stop damaging. 
@@ -16,6 +22,8 @@ public class CutleryProjectile : MonoBehaviour
 
     void Start()
     {
+        startPos = transform.position;
+
         //stores Cutlery rigid body in rb. 
         rb = GetComponent<Rigidbody>();
 
@@ -23,7 +31,21 @@ public class CutleryProjectile : MonoBehaviour
         rb.linearVelocity = transform.forward * speed;
     }
 
-    //Decreses enemy's life. 
+    void Update()
+    {
+        // if cutlery has gravity it is bc it already colided with something, so stop tracking position.
+        if (rb.useGravity) return;
+
+        //if distance is more than max Range:
+        if (Vector3.Distance(startPos, transform.position) >= maxRange)
+        {
+            hasHit = true;              // Stop hitting
+            rb.useGravity = true;       // enables gravity so it can fall down.
+            rb.linearVelocity *= 0.2f;  // decreases velocity. 
+        }
+    }
+
+    //decreases enemy's life. 
     private void OnCollisionEnter(Collision other)
     {
         //prevents from enable gravity if prefab is coliding with player. we need the gravity after a different colision. 
@@ -35,10 +57,10 @@ public class CutleryProjectile : MonoBehaviour
         //enemy will be damaged if prefab is throw to them, not if enemy pass over the prefab on the ground.
         if (other.gameObject.CompareTag("Ground")) hasHit = true;
 
-        //do not decress enemy's life if it was damaged previously or prefab toched ground. 
+        //do not decrease enemy's life if it was damaged previously or prefab toched ground. 
         if (hasHit ) { return; }
 
-        //we will decress enemy's life now.
+        //we will decrease enemy's life now.
         if (other.gameObject.CompareTag("Enemy")) 
         {
             //stores enemy's script in "enemy"
