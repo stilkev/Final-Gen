@@ -9,6 +9,7 @@ public class FaucetInteract : MonoBehaviour
     public GameObject puddles; //Game Object with puddles to show. 
     public float targetY = -0.32f; // on this Y, puddles will be shown.
     private bool playerIsNear = false;
+    public bool usedThisWave = false;
 
     //Checks if player is near
     private void OnTriggerEnter(Collider other)
@@ -31,15 +32,19 @@ public class FaucetInteract : MonoBehaviour
     //shows puddles.
     private void Update()
     {
-        //If player is near and press E, show puddles. 
-        if (playerIsNear && Keyboard.current.eKey.wasPressedThisFrame)
+        if (playerIsNear && !usedThisWave && Keyboard.current.eKey.wasPressedThisFrame)
         {
+            usedThisWave = true;
             Vector3 newPos = puddles.transform.position;
             newPos.y = targetY;
             puddles.transform.position = newPos;
         }
+        if (faucetInteractionUI != null)
+            faucetInteractionUI.SetActive(playerIsNear && !usedThisWave);
+    }
 
-        //shows interact message if player is near.
-        faucetInteractionUI.SetActive(playerIsNear);
+    public void ResetForNewWave()
+    {
+        usedThisWave = false;
     }
 }

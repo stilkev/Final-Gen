@@ -1,16 +1,29 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.UI;
+using TMPro;
 
 public class StoveInteraction : MonoBehaviour
 {
     //HUD references:
     public GameObject stoveInteractionUI;
 
+    public float stoveDuration = 7f;
+    public float remainingTime = 7f;
+    public bool isActive = false;
+    public bool usedThisWave = false;
+
     //Game object that will reflect fire.
     public GameObject fire;
+    
     private bool playerIsNear = false;
     private Coroutine turnOffCoroutine; //timer to turn off the stove. 
+
+    private void Start()
+    {
+        remainingTime = stoveDuration;
+    }
 
     //Checks if player is near.
     private void OnTriggerEnter(Collider other)
@@ -33,27 +46,38 @@ public class StoveInteraction : MonoBehaviour
     //Enable fire Game Object if player is near and E key is pressed. 
     private void Update()
     {
-
-        if (playerIsNear && Keyboard.current.eKey.wasPressedThisFrame)
+        if (playerIsNear && !usedThisWave && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            fire.gameObject.SetActive(true);
-            if (turnOffCoroutine != null)
-            {
-                StopCoroutine(turnOffCoroutine);
-            }
-            turnOffCoroutine = StartCoroutine(TurnOffStove()); ;
+            usedThisWave = true;
+            isActive = true;
+            fire.SetActive(true);
+            if (turnOffCoroutine != null) StopCoroutine(turnOffCoroutine);
+            turnOffCoroutine = StartCoroutine(TurnOffStove());
         }
-        
-        stoveInteractionUI.SetActive(playerIsNear);
+        if (stoveInteractionUI != null)
+            stoveInteractionUI.SetActive(playerIsNear && !usedThisWave);
     }
 
     // corutine 
     IEnumerator TurnOffStove()
     {
-        yield return new WaitForSeconds(7);
-        fire.gameObject.SetActive(false);
+        remainingTime = stoveDuration;
+        while (remainingTime > 0f)
+        {
+            remainingTime -= Time.deltaTime;
+            yield return null;
+        }
+        remainingTime = 0f;
+        isActive = false;
+        fire.SetActive(false);
         turnOffCoroutine = null;
     }
 
+    public void ResetForNewWave()
+    {
+        usedThisWave = false;
+        isActive = false;
+        remainingTime = stoveDuration;
+    }
 }
 

@@ -40,7 +40,7 @@ public class PlayerController : MonoBehaviour
     public int spoons = 0;
     public int forks = 0;
     public int knive = 0;
-    private int selectedCutlery = 0; // 0 = Fork, 1 = Knife, 2 = Spoon  This will help us to know which cutlery player wants to shoot.
+    public int selectedCutlery = 0; //  0 = Fork, 1 = Knife, 2 = Spoon  This will help us to know which cutlery player wants to shoot.
 
     //Stores player's rigid body.
     private Rigidbody rb;
