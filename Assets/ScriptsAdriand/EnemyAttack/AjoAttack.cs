@@ -22,7 +22,7 @@ public class AjoAttack : EnemyAttack
     protected override void Update()
     {
         base.Update();
-        if (!CanAttack()) return;
+        if (!HasAttackTurn() || !CanAttack()) return;
 
         Vector3 away = player.position - transform.position;
         away.y = 0f;

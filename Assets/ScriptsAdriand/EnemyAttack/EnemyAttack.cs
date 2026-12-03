@@ -25,10 +25,21 @@ public abstract class EnemyAttack : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (IsAttacking || Time.time < nextAttackTime || !CanAttack()) return;
+        if (IsAttacking || Time.time < nextAttackTime || !HasAttackTurn() || !CanAttack()) return;
         nextAttackTime = Time.time + cooldown;
         Attack();
     }
+
+    // La usa el WaveManager al aparecer el enemigo
+    protected float DamageMultiplier { get; private set; } = 1f;
+    public void SetDamageMultiplier(float multiplier)
+    {
+        DamageMultiplier = multiplier;
+        damage *= multiplier;
+    }
+
+    // Máximo 3 atacantes a la vez (AttackLimiter)
+    protected bool HasAttackTurn() => AttackLimiter.CanAttack(transform, player.position);
 
     protected virtual bool CanAttack() =>
         Vector3.Distance(transform.position, player.position) <= range;
