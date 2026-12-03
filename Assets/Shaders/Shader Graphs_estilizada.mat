@@ -54,11 +54,11 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _maskScale: 0.5
-    - _opacity: 1
-    - _refraction: 0.05
+    - _opacity: 0
+    - _refraction: 0.038
     - _scale: 200
     - _speed: 1
-    - _transparent: 0.36
+    - _transparent: 0.519
     m_Colors:
     - _Color: {r: 0.082352936, g: 0.71175826, b: 0.79607844, a: 1}
   m_BuildTextureStacks: []
