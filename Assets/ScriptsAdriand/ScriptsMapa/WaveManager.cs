@@ -19,6 +19,18 @@ public class WaveManager : MonoBehaviour
 
 
     int alive;
+    float timerStart;
+    float pauseEnd;
+
+    // Información de solo lectura para el HUD (WaveHUD la lee cada frame)
+    public int WaveNumber => Finished ? waves.Length : CurrentWave + 1;
+    public int TotalWaves => waves.Length;
+    public string WaveName => waves[CurrentWave].waveName;
+    public int Alive => alive;   // enemigos vivos ahora mismo en el mapa
+    public bool InPause { get; private set; }
+    public bool Finished { get; private set; }
+    // Durante la oleada: tiempo jugado. Durante la pausa: segundos que faltan.
+    public float TimerSeconds => InPause ? Mathf.Max(pauseEnd - Time.time, 0f) : Time.time - timerStart;
 
     void Awake()
     {
@@ -37,7 +49,9 @@ public class WaveManager : MonoBehaviour
             CurrentWave = w;
             WaveData wave = waves[w];
 
-            fridge.ShowWave(w + 1, waves.Length);
+            InPause = false;
+            timerStart = Time.time;
+
             if (puddleSpawner != null) puddleSpawner.OnWaveStarted(wave.guaranteedPuddles);
             
 
@@ -59,12 +73,14 @@ public class WaveManager : MonoBehaviour
 
             if (w < waves.Length - 1)
             {
-                fridge.ShowPause(pauseBetweenWaves);
+                InPause = true;
+                pauseEnd = Time.time + pauseBetweenWaves;
                 if (puddleSpawner != null) puddleSpawner.OnPauseStarted();
                 yield return new WaitForSeconds(pauseBetweenWaves);
             }
         }
 
+        Finished = true;
         CurrentWave = 0;
         fridge.Open();
     }

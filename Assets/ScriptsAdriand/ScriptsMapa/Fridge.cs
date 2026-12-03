@@ -1,10 +1,8 @@
 using System;
 using System.Collections;
-using TMPro;
 using UnityEngine;
 public class Fridge : MonoBehaviour
 {
-    [SerializeField] TMP_Text waveText;
     [SerializeField] Renderer fridgeRenderer ;
     [SerializeField] Transform door; 
     [SerializeField] float doorOpenAngle = 100f;
@@ -29,28 +27,7 @@ public class Fridge : MonoBehaviour
         }
     } 
     
-    public void ShowWave(int number, int total)
-    {
-        StopAllCoroutines();
-        ResetWarning();
-        waveText.text = $"Oleada {number}/{total}";
-    }
-
-    public void ShowPause(float seconds)
-    {
-        StartCoroutine(Countdown(seconds)); 
-    }
-   
-    IEnumerator Countdown(float seconds)
-    {
-        while(seconds > 0f)
-        {
-            waveText.text = $"Siguiente oleada en {Mathf.CeilToInt(seconds)}";
-            seconds -= Time.deltaTime;
-            yield return null; 
-        }
-    }
-
+    // Los textos de la oleada ahora los muestra WaveHUD; la nevera solo avisa, tiembla y se abre
     public void WarnPulse()
     {
         StartCoroutine(Warn(warningDuration));
@@ -95,7 +72,6 @@ public class Fridge : MonoBehaviour
 
     IEnumerator OpenDoor()
     {
-        waveText.text = "¡Llegaste a la nevera!";
         Quaternion start = door.localRotation;
         Quaternion end = start * Quaternion.Euler(0f, doorOpenAngle, 0f );
         float t = 0f;

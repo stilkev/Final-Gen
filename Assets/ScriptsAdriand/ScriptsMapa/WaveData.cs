@@ -10,6 +10,7 @@ public class WaveData : ScriptableObject
         public float delayBefore = 3f;
     }
 
+    public string waveName = "Oleada";      // nombre que se ve en el HUD
     public Pulse[] pulses;
     public int maxAlive = 4;
     public float speedMultiplier = 1f;

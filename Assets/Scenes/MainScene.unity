@@ -1614,6 +1614,7 @@ GameObject:
   m_Component:
   - component: {fileID: 386450815}
   - component: {fileID: 386450814}
+  - component: {fileID: 386450816}
   m_Layer: 0
   m_Name: waveManager
   m_TagString: Untagged
@@ -1642,6 +1643,9 @@ MonoBehaviour:
   pauseBetweenWaves: 15
   warningTime: 1.5
   fridge: {fileID: 2100000004}
+  minSpawnDistance: 4
+  player: {fileID: 0}
+  puddleSpawner: {fileID: 0}
 --- !u!4 &386450815
 Transform:
   m_ObjectHideFlags: 0
@@ -1657,6 +1661,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &386450816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386450813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88deed0dd3204e4a8b42d1ac7669baa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveHUD
+  waveManager: {fileID: 386450814}
+  waveNumberText: {fileID: 1512295028}
+  waveNameText: {fileID: 2047503576}
+  timerText: {fileID: 2026575959}
+  remainingText: {fileID: 934578555}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -3854,7 +3875,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 6 restantes
+  m_text: ' restantes'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8803,7 +8824,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063ec24145a6f85478bc2e483ba8b976, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fridge
-  waveText: {fileID: 1034461464}
   fridgeRenderer: {fileID: 2100000003}
   door: {fileID: 2100000002}
   doorOpenAngle: 100

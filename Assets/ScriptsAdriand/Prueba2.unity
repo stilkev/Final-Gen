@@ -840,6 +840,7 @@ GameObject:
   m_Component:
   - component: {fileID: 386450815}
   - component: {fileID: 386450814}
+  - component: {fileID: 2400000001}
   m_Layer: 0
   m_Name: waveManager
   m_TagString: Untagged
@@ -2619,6 +2620,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2300000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2400000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386450813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88deed0dd3204e4a8b42d1ac7669baa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveHUD
+  waveManager: {fileID: 386450814}
+  waveNumberText: {fileID: 1034461464}
+  waveNameText: {fileID: 0}
+  timerText: {fileID: 0}
+  remainingText: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cc2d788c9a7f8e468b06fd137694f39, type: 3}
   m_Name: Oleada3
   m_EditorClassIdentifier: Assembly-CSharp::WaveData
+  waveName: El gran final
   pulses:
   - enemies:
     - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
