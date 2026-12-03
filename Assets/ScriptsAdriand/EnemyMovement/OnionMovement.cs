@@ -21,19 +21,11 @@ public class OnionMovement : EnemyChase
     protected override Vector3 GetTarget()
     {
         Vector3 away = transform.position - player.position;
-        float distance = away.magnitude; 
-
-        if(distance < maxDistance )
-        {
-
-        return player.position; // lejos se acerca 
-
-        }else if(distance >= minDistance)
-        {
-
-         return transform.position; // se queda quieto 
-
-        }
+        away.y = 0f;
+        float distance = away.magnitude;
+        Debug.Log($"Cebolla a {distance:F1}  (min {minDistance}, max {maxDistance})");
+        if (distance > maxDistance) return player.position;     // lejos: se acerca
+        if (distance >= minDistance) return transform.position; // en rango: se queda quieto
 
         Vector3 flee = transform.position + away.normalized * fleeDistance; // se aleja
         return NavMesh.SamplePosition(flee,out NavMeshHit hit, 2f, agent.areaMask)
@@ -49,5 +41,12 @@ public class OnionMovement : EnemyChase
         {
          transform.rotation = Quaternion.LookRotation(direction);
         }
+    }
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, minDistance);
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, maxDistance);
     }
 }

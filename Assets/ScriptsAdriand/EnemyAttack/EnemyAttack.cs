@@ -25,10 +25,21 @@ public abstract class EnemyAttack : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (IsAttacking || Time.time < nextAttackTime || !CanAttack()) return;
+        if (IsAttacking || Time.time < nextAttackTime || !HasAttackTurn() || !CanAttack()) return;
         nextAttackTime = Time.time + cooldown;
         Attack();
     }
+
+    // La usa el WaveManager al aparecer el enemigo
+    protected float DamageMultiplier { get; private set; } = 1f;
+    public void SetDamageMultiplier(float multiplier)
+    {
+        DamageMultiplier = multiplier;
+        damage *= multiplier;
+    }
+
+    // Máximo 3 atacantes a la vez (AttackLimiter)
+    protected bool HasAttackTurn() => AttackLimiter.CanAttack(transform, player.position);
 
     protected virtual bool CanAttack() =>
         Vector3.Distance(transform.position, player.position) <= range;
@@ -40,8 +51,8 @@ public abstract class EnemyAttack : MonoBehaviour
     // Pública y estática para que la use también la capa de cebolla
     public static void ApplyDamage(PlayerController target, float amount)
     {   
-        Debug.Log($"Daño: -{amount}  |  Frescura: {target.freshness:F1}");
         if (target == null || Time.time < playerInvulnerableUntil) return;
+        Debug.Log($"Daño: -{amount}  |  Frescura: {target.freshness:F1}");
         playerInvulnerableUntil = Time.time + InvulnerabilityTime;
         target.freshness = Mathf.Max(target.freshness - amount, 0f);
     }

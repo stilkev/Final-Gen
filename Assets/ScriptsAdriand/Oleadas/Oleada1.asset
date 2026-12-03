@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cc2d788c9a7f8e468b06fd137694f39, type: 3}
+  m_Name: Oleada1
+  m_EditorClassIdentifier: Assembly-CSharp::WaveData
+  waveName: Calentamiento
+  pulses:
+  - enemies:
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    delayBefore: 0
+  - enemies:
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    delayBefore: 13.5
+  - enemies:
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    delayBefore: 13.5
+  maxAlive: 4
+  speedMultiplier: 1
+  lifeMultiplier: 1
+  damageMultiplier: 1
+  guaranteedPuddles: 2

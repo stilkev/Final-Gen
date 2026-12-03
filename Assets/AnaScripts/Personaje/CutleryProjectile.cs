@@ -63,10 +63,13 @@ public class CutleryProjectile : MonoBehaviour
         //we will decrease enemy's life now.
         if (other.gameObject.CompareTag("Enemy")) 
         {
+
+
             //stores enemy's script in "enemy"
             other.gameObject.TryGetComponent<EnemyController>(out EnemyController enemy);
 
             //update enemy's life.
+
             enemy.enemyLife -= damage;
             hasHit = true;
         }
