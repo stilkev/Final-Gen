@@ -19,6 +19,7 @@ public class OnionAttack : EnemyAttack
         return; 
     }
     Vector3 origin = firePoint != null ? firePoint.position : transform.position + Vector3.up * 0.5f;
-        Instantiate(layerPrefab, origin, Quaternion.LookRotation(player.position - origin));
+        OnionLayer layer = Instantiate(layerPrefab, origin, Quaternion.LookRotation(player.position - origin));
+        layer.MultiplyDamage(DamageMultiplier); // la capa también pega más fuerte según la oleada
   } 
 }

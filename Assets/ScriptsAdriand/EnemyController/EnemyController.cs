@@ -25,6 +25,9 @@ public class EnemyController : MonoBehaviour
         col = GetComponentInChildren<Collider>();
     }
 
+    // La usa el WaveManager al aparecer el enemigo
+    public void SetLifeMultiplier(float multiplier) => enemyLife *= multiplier;
+
     public virtual void TakeDamage(float damage)
     {
         Debug.Log($"{name} recibió daño: {damage}");

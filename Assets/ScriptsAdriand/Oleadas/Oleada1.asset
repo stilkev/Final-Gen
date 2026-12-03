@@ -14,7 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveData
   pulses:
   - enemies:
-    - {fileID: 5797682727323822090, guid: 50bc8006be0fca14596e19d499b9d699, type: 3}
-    delayBefore: 2
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    delayBefore: 0
+  - enemies:
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    delayBefore: 13.5
+  - enemies:
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    delayBefore: 13.5
   maxAlive: 4
   speedMultiplier: 1
+  lifeMultiplier: 1
+  damageMultiplier: 1
+  guaranteedPuddles: 2

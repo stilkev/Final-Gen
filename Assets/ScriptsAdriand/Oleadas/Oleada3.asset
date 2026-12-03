@@ -14,7 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveData
   pulses:
   - enemies:
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 5797682727323822090, guid: 50bc8006be0fca14596e19d499b9d699, type: 3}
+    delayBefore: 0
+  - enemies:
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
     - {fileID: 8198862766977280676, guid: 4e8d748187486de4cb29290d51eec842, type: 3}
-    delayBefore: 2
+    - {fileID: 8198862766977280676, guid: 4e8d748187486de4cb29290d51eec842, type: 3}
+    delayBefore: 18.5
+  - enemies:
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 5797682727323822090, guid: 50bc8006be0fca14596e19d499b9d699, type: 3}
+    - {fileID: 4596371376434253027, guid: 5e0b954feebf6d3499ff80ded6ce98ad, type: 3}
+    - {fileID: 8198862766977280676, guid: 4e8d748187486de4cb29290d51eec842, type: 3}
+    delayBefore: 18.5
   maxAlive: 7
-  speedMultiplier: 1
+  speedMultiplier: 1.2
+  lifeMultiplier: 1.4
+  damageMultiplier: 1.25
+  guaranteedPuddles: 3

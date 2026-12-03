@@ -28,6 +28,8 @@ public class OnionLayer : MonoBehaviour
         blurActive = false;
     }
 
+    public void MultiplyDamage(float multiplier) => damage *= multiplier;
+
     bool hit;
     float destroyAt;
 
