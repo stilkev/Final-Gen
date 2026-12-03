@@ -4,6 +4,10 @@ using System.Collections.Generic;
 
 public class CutleyBox : MonoBehaviour
 {
+    //HUD references:
+    public GameObject boxInteractionUI;
+    public GameObject box0InteractionUI;
+
     // initial quantity based on GDD
     public int initialSpoons = 3;
     public int initialForks = 5;
@@ -47,7 +51,10 @@ public class CutleyBox : MonoBehaviour
         //if it is the player, stores the Player controller script. 
         player = other.GetComponent<PlayerController>();
         playerIsNear = true;
-        
+
+        if (cutleryCount.Count == 0) box0InteractionUI.gameObject.SetActive(true);
+        else boxInteractionUI.gameObject.SetActive(true);
+
     }
 
     //check if player has gone. 
@@ -58,6 +65,10 @@ public class CutleyBox : MonoBehaviour
             player = null;
             playerIsNear = false;
         }
+
+        box0InteractionUI.gameObject.SetActive(false);
+        boxInteractionUI.gameObject.SetActive(false);
+
     }
 
     //stores random cutlery in player inventory.
