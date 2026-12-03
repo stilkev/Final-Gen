@@ -34,7 +34,8 @@ public class FaucetInteract : MonoBehaviour
     {
         if (playerIsNear && !usedThisWave && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            usedThisWave = true;
+            usedThisWave = true; //info for UI.
+
             Vector3 newPos = puddles.transform.position;
             newPos.y = targetY;
             puddles.transform.position = newPos;
