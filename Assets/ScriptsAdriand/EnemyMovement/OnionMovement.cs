@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
+// La cebolla mantiene la distancia: se acerca si está lejos y huye si el jugador se acerca.
 public class OnionMovement : EnemyChase
 {
     [SerializeField] float minDistance = 6f;
@@ -10,6 +11,7 @@ public class OnionMovement : EnemyChase
     protected override void Awake()
     {
         base.Awake();
+        // Giramos la cebolla nosotros para que siempre mire al jugador.
         agent.updateRotation = false;
     }
 
@@ -18,30 +20,36 @@ public class OnionMovement : EnemyChase
         base.Update();
         LookAtPlayer();
     }
+
     protected override Vector3 GetTarget()
     {
         Vector3 away = transform.position - player.position;
         away.y = 0f;
         float distance = away.magnitude;
         Debug.Log($"Cebolla a {distance:F1}  (min {minDistance}, max {maxDistance})");
-        if (distance > maxDistance) return player.position;     // lejos: se acerca
-        if (distance >= minDistance) return transform.position; // en rango: se queda quieto
 
-        Vector3 flee = transform.position + away.normalized * fleeDistance; // se aleja
-        return NavMesh.SamplePosition(flee,out NavMeshHit hit, 2f, agent.areaMask)
-        ? hit.position 
-        : transform.position; // si no hay espacio se queda quieto
+        // Lejos: se acerca. En rango: se queda quieta.
+        if (distance > maxDistance) return player.position;
+        if (distance >= minDistance) return transform.position;
+
+        // Muy cerca: se aleja (si no hay espacio en el NavMesh, se queda quieta).
+        Vector3 flee = transform.position + away.normalized * fleeDistance;
+        return NavMesh.SamplePosition(flee, out NavMeshHit hit, 2f, agent.areaMask)
+            ? hit.position
+            : transform.position;
     }
-    
+
     void LookAtPlayer()
     {
         Vector3 direction = player.position - transform.position;
-        direction.y = 0f; 
-        if(direction.sqrMagnitude > 0.01f)
+        direction.y = 0f;
+        if (direction.sqrMagnitude > 0.01f)
         {
-         transform.rotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.LookRotation(direction);
         }
     }
+
+    // Mostramos las distancias en la Scene (amarillo = mínima, rojo = máxima).
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

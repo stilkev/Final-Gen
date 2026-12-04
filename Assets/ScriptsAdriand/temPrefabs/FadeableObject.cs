@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Objeto que se vuelve transparente cuando tapa al jugador (lo controla OcclusionFader).
 public class FadeableObject : MonoBehaviour
 {
     [SerializeField] Material fadeMaterial;
@@ -19,6 +20,7 @@ public class FadeableObject : MonoBehaviour
         originals = new Material[renderers.Length][];
         fadeCopies = new Material[renderers.Length][];
 
+        // Preparamos una copia transparente de cada material con su misma textura y color.
         for (int r = 0; r < renderers.Length; r++)
         {
             originals[r] = renderers[r].sharedMaterials;
@@ -39,6 +41,7 @@ public class FadeableObject : MonoBehaviour
         }
     }
 
+    // La llama OcclusionFader para indicar si debe desvanecerse.
     public void SetFaded(bool value)
     {
         if (value != shouldFade) Debug.Log($"{name} transparente: {value}");
@@ -52,6 +55,7 @@ public class FadeableObject : MonoBehaviour
 
         alpha = Mathf.MoveTowards(alpha, targetAlpha, fadeSpeed * Time.deltaTime);
 
+        // Usamos los materiales transparentes solo mientras no está totalmente opaco.
         if (alpha < 1f)
         {
             if (!usingFade) SwapMaterials(true);
