@@ -19,7 +19,7 @@ public class EnemyController : MonoBehaviour
     //Slider linked to enemy's life. 
     public Slider enemyLifeSlider;
 
-    public bool IsDead{get; protected set;}
+  
 
     public float EnemyLife => enemyLife;
     EnemyChase movement;
@@ -91,7 +91,12 @@ public class EnemyController : MonoBehaviour
     {
 
         // Se cayó del mapa: muere y cuenta como eliminado para la oleada.
-
+        // Si la vida llegó a 0 por cualquier vía (cubiertos, fuego...), muere.
+        if (!IsDead && enemyLife <= 0f)
+        {
+             Die();
+            return;
+        }
 
         //if the value on enemy's slider is different from current enemy's life, update the value. 
         if (enemyLifeSlider.value != enemyLife)

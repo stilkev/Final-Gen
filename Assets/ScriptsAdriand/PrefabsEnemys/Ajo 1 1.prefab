@@ -466,6 +466,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ajo 1 1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 2839987632738199338, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -493,9 +497,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8959540331381853767}
-    - targetCorrespondingSourceObject: {fileID: 2370068064125428798, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2672021302524674133}
+      addedObject: {fileID: 3462099875238218215}
   m_SourcePrefab: {fileID: 100100000, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
 --- !u!1 &5797682727323822090 stripped
 GameObject:
@@ -573,23 +577,13 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!4 &6574781658795193008 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
-  m_PrefabInstance: {fileID: 6680219684941387099}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &8957875369834279269 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2370068064125428798, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
-  m_PrefabInstance: {fileID: 6680219684941387099}
-  m_PrefabAsset: {fileID: 0}
---- !u!135 &2672021302524674133
+--- !u!135 &3462099875238218215
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8957875369834279269}
+  m_GameObject: {fileID: 5797682727323822090}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -602,5 +596,10 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.011703117
-  m_Center: {x: 0, y: 0, z: 0.01}
+  m_Radius: 0.86
+  m_Center: {x: 0, y: 1.29, z: 0}
+--- !u!4 &6574781658795193008 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
+  m_PrefabInstance: {fileID: 6680219684941387099}
+  m_PrefabAsset: {fileID: 0}
