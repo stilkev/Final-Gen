@@ -64,7 +64,7 @@ public class MenuManager : MonoBehaviour
     {
         menuAudio?.PlayStart();
 
-        SceneManager.LoadScene("AnaScene2");
+        SceneManager.LoadScene("MainScene");
     }
 
     public void ShowMainMenu()
