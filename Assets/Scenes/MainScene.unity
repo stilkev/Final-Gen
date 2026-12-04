@@ -430,6 +430,26 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &121263856 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8935090516452530208, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+  m_PrefabInstance: {fileID: 1240432101}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &121263861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121263856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ed7cbdcf2748364fa23172937a63925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeableObject
+  fadeMaterial: {fileID: 2100000, guid: f169e9ddef99845198915d08232fbfa1, type: 2}
+  fadedAlpha: 0.3
+  fadeSpeed: 4
 --- !u!1 &172879533
 GameObject:
   m_ObjectHideFlags: 0
@@ -779,6 +799,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 201426810}
   m_CullTransparentMesh: 1
+--- !u!1 &210433934 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5394656104549362266, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+  m_PrefabInstance: {fileID: 1240432101}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &210433939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210433934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ed7cbdcf2748364fa23172937a63925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeableObject
+  fadeMaterial: {fileID: 2100000, guid: f169e9ddef99845198915d08232fbfa1, type: 2}
+  fadedAlpha: 0.3
+  fadeSpeed: 4
 --- !u!1 &233586248
 GameObject:
   m_ObjectHideFlags: 0
@@ -2888,6 +2928,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 645674299}
   m_CullTransparentMesh: 1
+--- !u!1 &667057682 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7753529591337869524, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+  m_PrefabInstance: {fileID: 1240432101}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &667057687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 667057682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ed7cbdcf2748364fa23172937a63925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeableObject
+  fadeMaterial: {fileID: 2100000, guid: f169e9ddef99845198915d08232fbfa1, type: 2}
+  fadedAlpha: 0.3
+  fadeSpeed: 4
 --- !u!1 &673959923
 GameObject:
   m_ObjectHideFlags: 0
@@ -5211,6 +5271,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3647918358646488637, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
       insertIndex: -1
       addedObject: {fileID: 992851900}
+    - targetCorrespondingSourceObject: {fileID: 7753529591337869524, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 667057687}
+    - targetCorrespondingSourceObject: {fileID: 6604629341239782421, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1919165192}
+    - targetCorrespondingSourceObject: {fileID: 5394656104549362266, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 210433939}
+    - targetCorrespondingSourceObject: {fileID: 8935090516452530208, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 121263861}
+    - targetCorrespondingSourceObject: {fileID: 6135361457039595659, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1395705986}
   m_SourcePrefab: {fileID: 100100000, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
 --- !u!1 &1315060153
 GameObject:
@@ -5650,6 +5725,26 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &1395705981 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6135361457039595659, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+  m_PrefabInstance: {fileID: 1240432101}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1395705986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395705981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ed7cbdcf2748364fa23172937a63925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeableObject
+  fadeMaterial: {fileID: 2100000, guid: f169e9ddef99845198915d08232fbfa1, type: 2}
+  fadedAlpha: 0.3
+  fadeSpeed: 4
 --- !u!1 &1396489309
 GameObject:
   m_ObjectHideFlags: 0
@@ -8010,6 +8105,26 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2100000018}
   m_SourcePrefab: {fileID: 100100000, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
+--- !u!1 &1919165187 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6604629341239782421, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
+  m_PrefabInstance: {fileID: 1240432101}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1919165192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1919165187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ed7cbdcf2748364fa23172937a63925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeableObject
+  fadeMaterial: {fileID: 2100000, guid: f169e9ddef99845198915d08232fbfa1, type: 2}
+  fadedAlpha: 0.3
+  fadeSpeed: 4
 --- !u!1 &1919955423
 GameObject:
   m_ObjectHideFlags: 0
