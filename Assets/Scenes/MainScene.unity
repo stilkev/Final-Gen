@@ -5344,7 +5344,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5429670700900748994, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8360,7 +8360,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3532010558427535153, guid: fabe658590456ab4baccb4152cae9b92, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7409647091112248126, guid: fabe658590456ab4baccb4152cae9b92, type: 3}
       propertyPath: m_LocalScale.x
