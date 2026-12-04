@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
@@ -63,7 +64,7 @@ public class MenuManager : MonoBehaviour
     {
         menuAudio?.PlayStart();
 
-        Debug.Log("Juego iniciando");
+        SceneManager.LoadScene("AnaScene2");
     }
 
     public void ShowMainMenu()
