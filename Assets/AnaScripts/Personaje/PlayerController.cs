@@ -46,7 +46,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
 
     // this prevents prefab to be created inside player's body. 
-    private float spawnForwardOffset = 5; 
+    private float spawnForwardOffset = 1.5f; 
   
     private void Start()
     {   
@@ -200,6 +200,14 @@ public class PlayerController : MonoBehaviour
         //Creates a ray to verify prefab path once it is shoot.
         Ray playerRay = new Ray(origin, direction);
         Debug.DrawRay(playerRay.origin, playerRay.direction * 100f, Color.red, 2f);
+
+        // rotates player to teh shoot direction.
+        Vector3 lookDirection = direction;
+        lookDirection.y = 0f;
+        if (lookDirection.sqrMagnitude > 0.001f)
+        {
+            transform.rotation = Quaternion.LookRotation(lookDirection);
+        }
 
         //Creates vector which we will use to spawn prefab with the offset created at beginning.
         Vector3 spawnPos = origin + direction * spawnForwardOffset;

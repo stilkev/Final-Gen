@@ -2,14 +2,25 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
 
+
 // Vida y muerte de los enemigos. Avisa al WaveManager cuando uno muere.
+
+using UnityEngine.UI;
+
 public class EnemyController : MonoBehaviour
 {
     [SerializeField] public float enemyLife = 30f;
     [SerializeField] float destroyDelay = 1f;
     [SerializeField] float killY = -20f;
 
+
     public bool IsDead { get; protected set; }
+
+    //Slider linked to enemy's life. 
+    public Slider enemyLifeSlider;
+
+    public bool IsDead{get; protected set;}
+
     public float EnemyLife => enemyLife;
     EnemyChase movement;
     EnemyAttack attack;
@@ -78,7 +89,18 @@ public class EnemyController : MonoBehaviour
 
     private void Update()
     {
+
         // Se cayó del mapa: muere y cuenta como eliminado para la oleada.
+
+
+        //if the value on enemy's slider is different from current enemy's life, update the value. 
+        if (enemyLifeSlider.value != enemyLife)
+        {
+            enemyLifeSlider.value = enemyLife;
+        }
+
+        // Se cayó del mapa: muere y cuenta como eliminado para la oleada
+
         if (!IsDead && transform.position.y < killY)
         {
             Die();
@@ -90,5 +112,7 @@ public class EnemyController : MonoBehaviour
         {
             TakeDamage(10f);
         }
+
+        
     }
 }

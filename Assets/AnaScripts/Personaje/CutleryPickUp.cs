@@ -34,11 +34,10 @@ public class CutleryPickup : MonoBehaviour
         }
     }
 
-    //if we have the player's script it is bc player is near, so if it is near and E key is pressed, adds cutlery to player's inventory. 
+    //if we have the player's script it is bc player is near, so if it is near, adds cutlery to player's inventory. 
     private void Update()
     {
         if (player == null) return;
-        if (Keyboard.current.eKey.wasPressedThisFrame)
         {
             //checks which cutlery prefab is and adds cutlery to player's inventory. 
             switch (cutleryType)
