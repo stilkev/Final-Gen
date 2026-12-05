@@ -5,6 +5,8 @@ public class FaucetInteract : MonoBehaviour
 {
     //HUD references:
     public GameObject faucetInteractionUI;
+    public KitchenSounds kitchenSounds;
+    public GameObject waterVfx;
 
     public GameObject puddles; //Game Object with puddles to show. 
     public float targetY = -0.32f; // on this Y, puddles will be shown.
@@ -39,6 +41,12 @@ public class FaucetInteract : MonoBehaviour
             Vector3 newPos = puddles.transform.position;
             newPos.y = targetY;
             puddles.transform.position = newPos;
+            if (waterVfx != null)
+            {
+                waterVfx.SetActive(false);
+                waterVfx.SetActive(true);
+            }
+            kitchenSounds?.PlayFaucet();
         }
         if (faucetInteractionUI != null)
             faucetInteractionUI.SetActive(playerIsNear && !usedThisWave);

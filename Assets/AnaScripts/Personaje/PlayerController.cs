@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 
+
 public class PlayerController : MonoBehaviour
 {
     //Player stats 
@@ -46,10 +47,15 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
 
     // this prevents prefab to be created inside player's body. 
-    private float spawnForwardOffset = 1.5f; 
-  
+    private float spawnForwardOffset = 1.5f;
+
+    private PlayerSounds playerSounds;
+
     private void Start()
-    {   
+    {
+        //Gets sounds script
+        playerSounds = GetComponent<PlayerSounds>();
+
         rb = GetComponent<Rigidbody>();
         Physics.gravity *= gravityModifier;
 
@@ -112,6 +118,7 @@ public class PlayerController : MonoBehaviour
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isOnGround = false;
+            playerSounds.PlayJump();
         }
     }
 
@@ -121,6 +128,15 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isOnGround = true;
+        }
+    }
+
+    //This will help us to call the PlayerSounds to play puddle's enter just once.
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Puddle"))
+        {
+            playerSounds.PlayPuddleEnter();
         }
     }
 
@@ -146,6 +162,7 @@ public class PlayerController : MonoBehaviour
             freshness = Mathf.Min(freshness + 25, 100); //prevents freshness from exceed 100.
             contactTimer = 0f;
             isOnPuddle = false;
+            playerSounds.PlayPuddleHeal();
             Destroy(other.gameObject);
         }
     }
@@ -208,6 +225,9 @@ public class PlayerController : MonoBehaviour
         {
             transform.rotation = Quaternion.LookRotation(lookDirection);
         }
+
+        //Player shoot sound:
+        playerSounds.PlayThrow();
 
         //Creates vector which we will use to spawn prefab with the offset created at beginning.
         Vector3 spawnPos = origin + direction * spawnForwardOffset;
