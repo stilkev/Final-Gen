@@ -1,0 +1,1 @@
+Importa Girasoles.obj y Girasoles.mtl juntos en Assets. En el importador Model configura Scale Factor según tu escena. Materials: importa materiales o Extract Materials. Arrastra el modelo a la mesa. El pivote está en la base. Modelo estático, sin collider ni animación. Si usas URP asigna URP/Lit a los materiales si es necesario.

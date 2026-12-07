@@ -1,0 +1,8 @@
+GABINETE ESQUINERO SUPERIOR — Vegetables Attack
+Modelo OBJ + MTL + textura PNG. 3620 triangulos.
+Dimensiones aproximadas: 1.74 x 0.88 x 1.74 m. Profundidad de cada ala: 0.48 m.
+Pivote: esquina posterior inferior. Y arriba. Cinco puertas decorativas cerradas y tiradores.
+Importa toda la carpeta a Assets. Si Unity no importa materiales automaticamente, crea MAT_Marco azul oscuro (#2B3D5C), MAT_Puertas con Madera_Azul.png en Base Map, y MAT_Tiradores gris oscuro (#212933). Asigna en Materials del importador. Usa shader Lit de tu pipeline.
+Coloca el pivote en la esquina de la pared, encima de la cenefa. Gira Y hasta alinear las alas. Ajusta escala a tu escena.
+Si necesitas colision, usa varios Box Colliders para las alas y la esquina; no un unico collider que tape todo el hueco.
+El modelo es decorativo: las puertas no tienen bisagras ni interior funcional. No probado en Unity.
