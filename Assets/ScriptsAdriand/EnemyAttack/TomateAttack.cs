@@ -9,6 +9,8 @@ public class TomateAttack : EnemyAttack
     [SerializeField] GameObject warningIndicatorPrefab;
     [SerializeField] JuiceStain juiceStainPrefab;
 
+    private TomateSounds tomateSounds;
+
     [Header("Efecto de jugo de tomate")]
     [SerializeField] Transform spitOrigin;
     [SerializeField] float spitFlightTime = 0.32f;
@@ -24,6 +26,7 @@ public class TomateAttack : EnemyAttack
     {
         base.Awake();
         movement = GetComponent<TomateMovement>();
+        tomateSounds = GetComponent<TomateSounds>();
     }
 
     void OnDestroy()
@@ -38,6 +41,7 @@ public class TomateAttack : EnemyAttack
     IEnumerator JuiceAttack()
     {
         IsAttacking = true;
+        tomateSounds?.PlayVomitAttack();
         Vector3 target = GroundPointBelow(player.position);
 
         activeMarker = warningIndicatorPrefab != null

@@ -12,6 +12,7 @@ public class PlayerSounds : MonoBehaviour
     public AudioClip deathClip;          // Death
     public AudioClip puddleEnterClip;    // EntradaCharco
     public AudioClip puddleHealClip;     // Absorbeeeeer
+    public AudioClip sniffClip;
 
     //Pitch variation so it do not sound repetitive. 
     public float minPitch = 0.95f;
@@ -24,6 +25,7 @@ public class PlayerSounds : MonoBehaviour
     public void PlayDeath() => PlaySingle(deathClip);
     public void PlayPuddleEnter() => PlaySingle(puddleEnterClip);
     public void PlayPuddleHeal() => PlaySingle(puddleHealClip);
+    public void PlaySniff() => PlaySingle(sniffClip);
 
     private void PlaySingle(AudioClip clip, float volume = 1f)
     {

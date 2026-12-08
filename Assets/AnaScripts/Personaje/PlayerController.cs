@@ -70,6 +70,7 @@ public class PlayerController : MonoBehaviour
         Walk(); //Line 80 
         Jump(); //Line 106
         Shoot(); //Line 161
+        Death(); // Line 276
     }
 
     void Freshness ()
@@ -270,5 +271,10 @@ public class PlayerController : MonoBehaviour
         if (weaponIndex == 0) cutleryPrefab = forkPrefab;
         else if (weaponIndex == 1) cutleryPrefab = knivePrefab;
         else if (weaponIndex == 2) cutleryPrefab = spoonPrefab;
+    }
+
+    void Death()
+    {
+        if(freshness <= 0) playerSounds.PlayDeath();
     }
 }
