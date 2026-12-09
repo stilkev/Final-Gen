@@ -15,6 +15,7 @@ public class CutleryPickup : MonoBehaviour
     //we will store PlayerController script in player variable. 
     public PlayerController player;
 
+
     //Checks if cutlery is colliding with player. 
     private void OnCollisionEnter(Collision collision)
     {
@@ -42,6 +43,7 @@ public class CutleryPickup : MonoBehaviour
             //checks which cutlery prefab is and adds cutlery to player's inventory. 
             switch (cutleryType)
             {
+                
                 case CutleryType.Fork:
                     player.forks += 1;
                     break;
@@ -52,6 +54,8 @@ public class CutleryPickup : MonoBehaviour
                     player.spoons += 1;
                     break;
             }
+
+            player.GetComponent<PlayerSounds>().PlayPickup();
 
             //Then, destroy game object. "player has picked up cutlery"
             Destroy(gameObject);

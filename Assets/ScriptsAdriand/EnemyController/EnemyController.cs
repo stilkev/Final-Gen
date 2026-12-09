@@ -25,6 +25,11 @@ public class EnemyController : MonoBehaviour
     EnemyChase movement;
     EnemyAttack attack;
     NavMeshAgent agent;
+
+
+
+    private EnemySoundsBase enemySounds;
+
     Collider col;
 
     protected virtual void Awake()
@@ -33,6 +38,7 @@ public class EnemyController : MonoBehaviour
         attack = GetComponent<EnemyAttack>();
         agent = GetComponent<NavMeshAgent>();
         col = GetComponentInChildren<Collider>();
+        enemySounds = GetComponent<EnemySoundsBase>();
     }
 
     // La usa el WaveManager al aparecer el enemigo.
@@ -48,6 +54,8 @@ public class EnemyController : MonoBehaviour
         {
             Die();
         }
+
+        else enemySounds?.PlayDamage();
     }
 
     protected virtual void Die()
@@ -56,6 +64,9 @@ public class EnemyController : MonoBehaviour
         IsDead = true;
 
         // Avisamos a la oleada para que descuente este enemigo.
+
+        enemySounds?.PlayDeath();
+
         if (WaveManager.Instance != null)
         {
             WaveManager.Instance.OnEnemyDied();
@@ -89,6 +100,7 @@ public class EnemyController : MonoBehaviour
     // Prueba desde el menú del componente en el Inspector.
     [ContextMenu("Probar daño (10)")]
     void TestDamage() => TakeDamage(10f);
+
 
     private void Update()
     {

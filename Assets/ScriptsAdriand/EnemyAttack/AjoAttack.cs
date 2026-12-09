@@ -6,10 +6,12 @@ public class AjoAttack : EnemyAttack
     [SerializeField, Range(1f, 6f)] float smellRadius = 3.5f;
     [SerializeField] float pushSpeed = 6f;
     [SerializeField] Transform smellVisual;
+    private PlayerSounds playerSounds;
 
     protected override void Awake()
     {
         base.Awake();
+        playerSounds = player.GetComponent<PlayerSounds>();
         range = smellRadius;
 
         // Evitamos que el ajo se acerque demasiado al jugador.
@@ -33,8 +35,15 @@ public class AjoAttack : EnemyAttack
         player.Translate(away.normalized * pushSpeed * Time.deltaTime, Space.World);
     }
 
-    // El daño se aplica usando el sistema de la clase base.
-    protected override void Attack() => DamagePlayer(damage);
+
+    protected override void Attack()
+    {
+        if (DamagePlayer(damage))
+        {
+            playerSounds?.PlaySniff();
+        }
+    }
+
 
     // Mostramos el rango del aura en la Scene.
     void OnDrawGizmosSelected()
