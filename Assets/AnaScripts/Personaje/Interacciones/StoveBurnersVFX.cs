@@ -235,6 +235,8 @@ public class StoveBurnersVFX : MonoBehaviour
         psObj.transform.localPosition = new Vector3(0f, 0.05f, 0f);
 
         ParticleSystem ps = psObj.AddComponent<ParticleSystem>();
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
         var main = ps.main;
         main.duration = 1f;
         main.loop = true;
@@ -262,6 +264,8 @@ public class StoveBurnersVFX : MonoBehaviour
         renderer.sharedMaterial = mat;
         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         renderer.receiveShadows = false;
+
+        ps.Play();
     }
 
     private Material CreateEmissiveMaterial(Color color, float boost)

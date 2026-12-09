@@ -5,9 +5,8 @@ public class OcclusionFader : MonoBehaviour
 {
     [SerializeField] Transform player;
     [SerializeField] LayerMask occluderMask = ~0;
-    [SerializeField] float rayRadius = 0.3f;
-    [SerializeField] float interactDistance = 1f;
-    [SerializeField] float playerHeightOffset = 0.25f;
+    [SerializeField] float rayRadius = 0.6f;
+    [SerializeField] float playerHeightOffset = 0.45f;
 
     HashSet<FadeableObject> faded = new HashSet<FadeableObject>();
     HashSet<FadeableObject> current = new HashSet<FadeableObject>();
@@ -31,8 +30,8 @@ public class OcclusionFader : MonoBehaviour
             FadeableObject obj = hit.collider.GetComponentInParent<FadeableObject>();
             if (obj == null) continue;
 
-            Vector3 closest = hit.collider.bounds.ClosestPoint(player.position);
-            if (Vector3.Distance(closest, player.position) < interactDistance) continue;
+            // Si el jugador está parado encima del objeto, no volverlo transparente
+            if (player.position.y >= hit.collider.bounds.max.y - 0.15f) continue;
 
             current.Add(obj);
         }

@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     private float speed = 5f;
     private float turnSpeed = 720f;
     private float jumpForce = 50;
+    private float mesonJumpForce = 25f;
     private float gravityModifier = 10;
     private float throwCooldown = 0.8f;           //Time player has to wait until next throw. 
     private float nextShootTime = 0f;             //moment player will be able to shoot again. 
@@ -31,6 +32,7 @@ public class PlayerController : MonoBehaviour
     //This bools will hep us to check if player is on ground or puddles, so they can jump or restores freshness. 
     public bool isOnGround;
     public bool isOnPuddle;
+    private bool isOnMeson;
 
     float contactTimer = 0; //tracks the time player is contact with Puddles.
 
@@ -62,6 +64,22 @@ public class PlayerController : MonoBehaviour
         //Enable player's actions seated on Unity.
         walkAction.Enable();
         jumpAction.Enable();
+
+        IgnoreCeilingObjects();
+    }
+
+    void IgnoreCeilingObjects()
+    {
+        Collider playerCollider = GetComponent<Collider>();
+        if (playerCollider == null) return;
+
+        foreach (GameObject ceilingObj in GameObject.FindGameObjectsWithTag("Techo"))
+        {
+            foreach (Collider col in ceilingObj.GetComponentsInChildren<Collider>(true))
+            {
+                Physics.IgnoreCollision(playerCollider, col, true);
+            }
+        }
     }
 
     void Update()
@@ -117,8 +135,10 @@ public class PlayerController : MonoBehaviour
         //Jump if player is touching ground and spacebar is pressed.
         if (isOnGround && jumpAction.triggered)
         {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            float appliedJumpForce = isOnMeson ? mesonJumpForce : jumpForce;
+            rb.AddForce(Vector3.up * appliedJumpForce, ForceMode.Impulse);
             isOnGround = false;
+            isOnMeson = false;
             playerSounds.PlayJump();
         }
     }
@@ -129,6 +149,12 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isOnGround = true;
+            isOnMeson = false;
+        }
+        else if (collision.gameObject.CompareTag("Meson"))
+        {
+            isOnGround = true;
+            isOnMeson = true;
         }
     }
 
@@ -197,16 +223,20 @@ public class PlayerController : MonoBehaviour
         Ray cameraRay = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
         //Final point to throw prefab.
-        Vector3 targetPoint;
+        Vector3 targetPoint = cameraRay.GetPoint(100f);
+        float closestDist = float.MaxValue;
 
-        //if ray hits a gameobject within 100f, stores that in targetPoint. 
-        if (Physics.Raycast(cameraRay, out RaycastHit hit, 100f))
+        // Ignore triggers, Ignore Raycast layer, player's own collider, and ceiling objects
+        RaycastHit[] hits = Physics.RaycastAll(cameraRay, 100f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        foreach (RaycastHit hit in hits)
         {
-            targetPoint = hit.point;
-        }
-        else
-        {
-            targetPoint = cameraRay.GetPoint(100f);
+            if (hit.collider.transform.IsChildOf(transform)) continue;
+            if (hit.collider.CompareTag("Techo")) continue;
+            if (hit.distance < closestDist)
+            {
+                closestDist = hit.distance;
+                targetPoint = hit.point;
+            }
         }
 
         //stores the origin = player's position with 1f offset. 
