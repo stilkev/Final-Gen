@@ -1,0 +1,21 @@
+newmtl Marco
+Ka 0.12 0.17 0.26
+Kd 0.17 0.24 0.36
+Ks 0.12 0.12 0.12
+Ns 30
+illum 2
+
+newmtl Puertas
+Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 35
+illum 2
+map_Kd Madera_Azul.png
+
+newmtl Tiradores
+Ka 0.08 0.09 0.1
+Kd 0.13 0.16 0.2
+Ks 0.35 0.35 0.35
+Ns 65
+illum 2

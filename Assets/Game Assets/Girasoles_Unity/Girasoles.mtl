@@ -1,0 +1,83 @@
+newmtl Ceramica
+Kd 0.91 0.82 0.67
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl Borde
+Kd 0.65 0.4 0.2
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl VerdeDecoracion
+Kd 0.39 0.48 0.16
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl Interior
+Kd 0.25 0.17 0.1
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl Tallo
+Kd 0.25 0.43 0.09
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl Hoja
+Kd 0.4 0.59 0.12
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl Nervio
+Kd 0.6 0.72 0.22
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl Centro
+Kd 0.34 0.15 0.065
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl PetaloSombra
+Kd 0.94 0.48 0.015
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl PetaloClaro
+Kd 1 0.83 0.1
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl Petalo
+Kd 1 0.67 0.035
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
+
+newmtl Semilla
+Kd 0.48 0.24 0.11
+Ka 0.1 0.1 0.1
+Ks 0.15 0.15 0.15
+Ns 45
+illum 2
