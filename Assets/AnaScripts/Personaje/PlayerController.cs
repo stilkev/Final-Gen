@@ -47,6 +47,7 @@ public class PlayerController : MonoBehaviour
 
     //Stores player's rigid body.
     private Rigidbody rb;
+    private Collider playerCollider;
 
     // this prevents prefab to be created inside player's body. 
     private float spawnForwardOffset = 1.5f;
@@ -59,6 +60,7 @@ public class PlayerController : MonoBehaviour
         playerSounds = GetComponent<PlayerSounds>();
 
         rb = GetComponent<Rigidbody>();
+        playerCollider = GetComponent<Collider>();
         Physics.gravity *= gravityModifier;
 
         //Enable player's actions seated on Unity.
@@ -217,17 +219,16 @@ public class PlayerController : MonoBehaviour
 
         //If there is no prefab to throw, return. 
         if (cutleryPrefab == null) return;
-        Debug.Log("Mouse was clicked");
 
         //creates a ray from camera to player's click. 
         Ray cameraRay = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
         //Final point to throw prefab.
-        Vector3 targetPoint = cameraRay.GetPoint(100f);
+        Vector3 targetPoint = cameraRay.GetPoint(300f);
         float closestDist = float.MaxValue;
 
         // Ignore triggers, Ignore Raycast layer, player's own collider, and ceiling objects
-        RaycastHit[] hits = Physics.RaycastAll(cameraRay, 100f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        RaycastHit[] hits = Physics.RaycastAll(cameraRay, 300f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         foreach (RaycastHit hit in hits)
         {
             if (hit.collider.transform.IsChildOf(transform)) continue;
@@ -239,8 +240,8 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        //stores the origin = player's position with 1f offset. 
-        Vector3 origin = transform.position + Vector3.up * 1f;
+        //stores the origin = player's position with 0.85f offset. 
+        Vector3 origin = transform.position + Vector3.up * 0.85f;
 
         //Create a vector with magnitude 1 to maintain the direction.
         Vector3 direction = (targetPoint - origin).normalized;
@@ -262,9 +263,23 @@ public class PlayerController : MonoBehaviour
 
         //Creates vector which we will use to spawn prefab with the offset created at beginning.
         Vector3 spawnPos = origin + direction * spawnForwardOffset;
+        spawnPos.y = Mathf.Max(spawnPos.y, transform.position.y + 0.1f);
 
         //shoots.
-        Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
+        GameObject spawned = Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
+        if (playerCollider != null)
+        {
+            foreach (Collider projCol in spawned.GetComponentsInChildren<Collider>(true))
+            {
+                Physics.IgnoreCollision(projCol, playerCollider, true);
+            }
+        }
+
+        CutleryPickup pickup = spawned.GetComponent<CutleryPickup>();
+        if (pickup != null)
+        {
+            pickup.NotifyThrownBy(playerCollider, 0.45f);
+        }
 
         //starts cooldown for next shoot.
         nextShootTime = Time.time + throwCooldown;

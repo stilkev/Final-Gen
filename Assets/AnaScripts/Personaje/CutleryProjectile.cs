@@ -20,6 +20,8 @@ public class CutleryProjectile : MonoBehaviour
     //Every cutlery has a different damage, so on Unity we will choose the damage for each. 
     public int damage;
 
+    public bool IsFlying => rb != null && !rb.useGravity;
+
     void Start()
     {
         startPos = transform.position;
