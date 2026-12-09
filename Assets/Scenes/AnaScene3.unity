@@ -1345,7 +1345,6 @@ GameObject:
   m_Component:
   - component: {fileID: 330585546}
   - component: {fileID: 330585545}
-  - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   m_Layer: 0
   m_Name: Main Camera
@@ -1354,14 +1353,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!81 &330585544
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
 --- !u!20 &330585545
 Camera:
   m_ObjectHideFlags: 0
@@ -1655,6 +1646,7 @@ GameObject:
   - component: {fileID: 386450815}
   - component: {fileID: 386450814}
   - component: {fileID: 386450816}
+  - component: {fileID: 386450817}
   m_Layer: 0
   m_Name: waveManager
   m_TagString: Untagged
@@ -1718,6 +1710,28 @@ MonoBehaviour:
   waveNameText: {fileID: 2047503576}
   timerText: {fileID: 2026575959}
   remainingText: {fileID: 934578555}
+--- !u!114 &386450817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386450813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a191fc4852cb7b310c4a0b777df86b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveMusicManager
+  waveManager: {fileID: 386450814}
+  waveClips:
+  - {fileID: 8300000, guid: a7a4fbd83be7e0f4fa4fd7e1e42fb3b4, type: 3}
+  - {fileID: 8300000, guid: a93e9d42ad885fe4c8149bfb3c3173c2, type: 3}
+  - {fileID: 8300000, guid: 33766316fd2ece84a9eb70104141902f, type: 3}
+  masterVolume: 0.85
+  pauseVolumeMultiplier: 0.72
+  finishedVolumeMultiplier: 0.75
+  crossfadeDuration: 2.5
+  pauseFadeDuration: 1.5
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -2045,6 +2059,7 @@ GameObject:
   - component: {fileID: 509869746}
   - component: {fileID: 509869753}
   - component: {fileID: 509869752}
+  - component: {fileID: 509869754}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2293,7 +2308,7 @@ MonoBehaviour:
   deathClip: {fileID: 8300000, guid: 9de6447e55730de4ca304b1d19253bd2, type: 3}
   puddleEnterClip: {fileID: 8300000, guid: d12418ab7a24cd04dacbc76d107c35fe, type: 3}
   puddleHealClip: {fileID: 8300000, guid: f0f1b9822ae370e4fa3998f80cda7184, type: 3}
-  sniffClip: {fileID: 8300000, guid: ec28885b96c54ff4cb006fcb39d443be, type: 3}
+  sniffClip: {fileID: 8300000, guid: eaa45bb66048c2a40a7a223056927f68, type: 3}
   minPitch: 0.95
   maxPitch: 1.05
 --- !u!82 &509869753
@@ -2393,6 +2408,14 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!81 &509869754
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509869745}
+  m_Enabled: 1
 --- !u!1 &511742413
 GameObject:
   m_ObjectHideFlags: 0
@@ -2629,6 +2652,11 @@ MonoBehaviour:
   forkText: {fileID: 755933469}
   kniveText: {fileID: 2118928713}
   spoonText: {fileID: 822463465}
+  normalSlotSprite: {fileID: 9208192292819353305, guid: b5c2286a26053b24b8c7de167cf8b58d, type: 3}
+  selectedSlotSprite: {fileID: 654542268557718876, guid: 18776993b1fc4c34ba5dc0298226e58d, type: 3}
+  forkFrame: {fileID: 0}
+  kniveFrame: {fileID: 0}
+  spoonFrame: {fileID: 0}
 --- !u!114 &533667598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20620,7 +20648,7 @@ MonoBehaviour:
   faucetSource: {fileID: 1698216721}
   fridgeAlarmSource: {fileID: 1240894103}
   stoveClip: {fileID: 8300000, guid: e7da2f6904179e74d8e76aeed15b84f1, type: 3}
-  faucetClip: {fileID: 8300000, guid: faca246f5c81ef04788733b43140a601, type: 3}
+  faucetClip: {fileID: 8300000, guid: eb92407fd8739e0478d992265b03406c, type: 3}
   fridgeAlarmClip: {fileID: 8300000, guid: 21b2065ae93fd6e4f9d3b494bbbe9b13, type: 3}
 --- !u!1 &1315060153
 GameObject:
@@ -22105,7 +22133,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5955409981439041951, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -23661,7 +23690,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5955409981439041951, guid: 86243579cb9d3524c9ec2748a9953a88, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -24787,12 +24817,12 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2100000015}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: a7a4fbd83be7e0f4fa4fd7e1e42fb3b4, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
