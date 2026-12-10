@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using UnityEngine.SceneManagement;
 
 public class PauseMenuManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private MenuAudioManager menuAudio;
 
     [Header("Main Panels")]
+    [SerializeField] private GameObject pauseMenuRoot;
     [SerializeField] private GameObject buttonsOptionPanel;
     [SerializeField] private GameObject optionsPanel;
 
@@ -37,11 +39,19 @@ public class PauseMenuManager : MonoBehaviour
     {
         RegisterButtons();
         InitializeMenu();
+
+        PauseGame();
     }
 
     private void OnDisable()
     {
         UnregisterButtons();
+    }
+
+    private void PauseGame()
+    {
+        menuAudio?.PlayPause();
+        Time.timeScale = 0f;
     }
 
     private void RegisterButtons()
@@ -131,19 +141,29 @@ public class PauseMenuManager : MonoBehaviour
     public void ResumeGame()
     {
         menuAudio?.PlayResume();
+        Time.timeScale = 1f;
+        pauseMenuRoot.SetActive(false);
+
         onResumeGame.Invoke();
     }
 
     public void RestartGame()
     {
         menuAudio?.PlayClick();
+        Time.timeScale = 1f;
         onRestartGame.Invoke();
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void ExitGame()
     {
         menuAudio?.PlayBack();
         onExitGame.Invoke();
+        Time.timeScale = 1f;
+
+        pauseMenuRoot.SetActive(false);
+        SceneManager.LoadScene("CamiloScene", LoadSceneMode.Single);
         
     }
 

@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] private GameObject VictoryScreen;
     //Player stats 
     public float freshness = 100;
     private float speed = 5f;
@@ -76,6 +77,15 @@ public class PlayerController : MonoBehaviour
         if (freshnessSlider.value != freshness)
         {
             freshnessSlider.value = freshness;
+        }
+
+        //Defeat condition
+        if (freshness <= 0)
+        {
+            Debug.Log("Game Over");
+            Time.timeScale = 0f; //Pauses the game.
+            VictoryScreen.SetActive(true);
+            
         }
     }
 
