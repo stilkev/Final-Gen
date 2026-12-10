@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Final-Gen.slnx"
+    "dotnet.defaultSolution": "vegetable-attack.slnx"
 }
