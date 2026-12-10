@@ -16,7 +16,10 @@ public class FadeableObject : MonoBehaviour
 
     void Awake()
     {
-        renderers = GetComponentsInChildren<Renderer>();
+        // Solo nuestras piezas: si un hijo tiene su propio FadeableObject (las sillas de la mesa),
+        // se desvanece él solo y no junto con nosotros.
+        renderers = System.Array.FindAll(GetComponentsInChildren<Renderer>(),
+            r => r.GetComponentInParent<FadeableObject>() == this);
         originals = new Material[renderers.Length][];
         fadeCopies = new Material[renderers.Length][];
 
@@ -35,6 +38,10 @@ public class FadeableObject : MonoBehaviour
                     copy.SetTexture("_BaseMap", orig.GetTexture("_BaseMap"));
                 if (orig != null && orig.HasProperty("_BaseColor"))
                     copy.SetColor("_BaseColor", orig.GetColor("_BaseColor"));
+
+                // Escribimos profundidad: así las piezas de dentro (repisas, cajones) no se
+                // pintan por encima de la cara de delante cuando el mueble está transparente.
+                copy.SetFloat("_ZWrite", 1f);
 
                 fadeCopies[r][m] = copy;
             }

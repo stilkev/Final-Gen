@@ -30,6 +30,13 @@ public class EnemyController : MonoBehaviour
 
     private EnemySoundsBase enemySounds;
 
+    [Header("Animaciones")]
+    // Si lo dejamos vacío, buscamos el Animator en el enemigo o en su modelo hijo.
+    [SerializeField] Animator animator;
+    [SerializeField] string attackTrigger = "Attack";
+    [SerializeField] string damageTrigger = "Damage";
+    [SerializeField] string dieTrigger = "Die";
+
     Collider col;
 
     protected virtual void Awake()
@@ -39,6 +46,29 @@ public class EnemyController : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         col = GetComponentInChildren<Collider>();
         enemySounds = GetComponent<EnemySoundsBase>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+    }
+
+    // Lo llaman los scripts de ataque de cada enemigo.
+    public void PlayAttackAnimation()
+    {
+        if (!IsDead) SetAnimTrigger(attackTrigger);
+    }
+
+    // Lanzamos el trigger solo si el Animator lo tiene, así no salen avisos en consola.
+    void SetAnimTrigger(string trigger)
+    {
+        if (HasTrigger(trigger)) animator.SetTrigger(trigger);
+    }
+
+    bool HasTrigger(string trigger)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null || string.IsNullOrEmpty(trigger)) return false;
+        foreach (AnimatorControllerParameter p in animator.parameters)
+        {
+            if (p.type == AnimatorControllerParameterType.Trigger && p.name == trigger) return true;
+        }
+        return false;
     }
 
     // La usa el WaveManager al aparecer el enemigo.
@@ -55,7 +85,11 @@ public class EnemyController : MonoBehaviour
             Die();
         }
 
-        else enemySounds?.PlayDamage();
+        else
+        {
+            enemySounds?.PlayDamage();
+            SetAnimTrigger(damageTrigger);
+        }
     }
 
     protected virtual void Die()
@@ -66,6 +100,11 @@ public class EnemyController : MonoBehaviour
         // Avisamos a la oleada para que descuente este enemigo.
 
         enemySounds?.PlayDeath();
+
+        // Animación de muerte. destroyDelay debe durar lo mismo que el clip.
+        if (HasTrigger(attackTrigger)) animator.ResetTrigger(attackTrigger);
+        if (HasTrigger(damageTrigger)) animator.ResetTrigger(damageTrigger);
+        SetAnimTrigger(dieTrigger);
 
         if (WaveManager.Instance != null)
         {

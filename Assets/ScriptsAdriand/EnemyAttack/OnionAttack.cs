@@ -22,16 +22,7 @@ public class OnionAttack : EnemyAttack
     return d >= minAttackDistance && d <= range;
   }
 
-  protected override void Attack()
-  {
-   if(layerPrefab == null )
-
-    {
-        float d = Vector3.Distance(transform.position, player.position);
-        return d >= minAttackDistance && d <= range;
-    }
-
-  }
+  
     protected override void Attack()
     {
         if (layerPrefab == null)
@@ -40,6 +31,7 @@ public class OnionAttack : EnemyAttack
         }
 
         onionSounds?.PlayAttack();
+        PlayAttackAnimation();
 
         Vector3 origin = firePoint != null ? firePoint.position : transform.position + Vector3.up * 0.5f;
         OnionLayer layer = Instantiate(layerPrefab, origin, Quaternion.LookRotation(player.position - origin));

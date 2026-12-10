@@ -93,7 +93,7 @@ public static class TomateJumpSetup
         int created = 0;
         foreach (GameObject target in selected)
         {
-            if (!TryGetBounds(target, out Bounds b)) continue;
+            if (!TryGetBounds(target, selected, out Bounds b)) continue;
 
             // Si ya tenía saltos los borramos para no duplicarlos.
             RemoveOldLinks(root, target);
@@ -187,13 +187,15 @@ public static class TomateJumpSetup
     }
 
     // Tamaño del objeto según sus colliders (o sus renderers si no tiene).
-    static bool TryGetBounds(GameObject target, out Bounds bounds)
+    // No contamos los hijos que también están seleccionados: en el Map 2.0 las sillas
+    // son hijas de la mesa y, si las sumamos, los saltos de la mesa caen en el hueco entre ellas.
+    static bool TryGetBounds(GameObject target, GameObject[] selected, out Bounds bounds)
     {
         bounds = new Bounds();
         bool found = false;
         foreach (Collider c in target.GetComponentsInChildren<Collider>())
         {
-            if (c.isTrigger) continue;
+            if (c.isTrigger || BelongsToOtherSelected(c.transform, target, selected)) continue;
             if (!found) { bounds = c.bounds; found = true; }
             else bounds.Encapsulate(c.bounds);
         }
@@ -201,11 +203,22 @@ public static class TomateJumpSetup
 
         foreach (Renderer r in target.GetComponentsInChildren<Renderer>())
         {
+            if (BelongsToOtherSelected(r.transform, target, selected)) continue;
             if (!found) { bounds = r.bounds; found = true; }
             else bounds.Encapsulate(r.bounds);
         }
         if (!found) Debug.LogWarning($"Tomate: '{target.name}' no tiene collider ni renderer, lo salto.");
         return found;
+    }
+
+    // Subimos desde la pieza hasta el objeto; si por el camino hay otro seleccionado, es suya.
+    static bool BelongsToOtherSelected(Transform piece, GameObject target, GameObject[] selected)
+    {
+        for (Transform t = piece; t != null && t != target.transform; t = t.parent)
+        {
+            if (System.Array.IndexOf(selected, t.gameObject) >= 0) return true;
+        }
+        return false;
     }
 
     static string DirName(Vector3 dir)

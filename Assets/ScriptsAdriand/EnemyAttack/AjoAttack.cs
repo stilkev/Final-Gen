@@ -41,6 +41,7 @@ public class AjoAttack : EnemyAttack
         if (DamagePlayer(damage))
         {
             playerSounds?.PlaySniff();
+            PlayAttackAnimation();
         }
     }
 

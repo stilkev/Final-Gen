@@ -9,6 +9,7 @@ public abstract class EnemyAttack : MonoBehaviour
 
     protected Transform player;
     protected PlayerController playerController;
+    EnemyController enemyController;
     float nextAttackTime;
 
     protected bool IsAttacking { get; set; }
@@ -22,7 +23,11 @@ public abstract class EnemyAttack : MonoBehaviour
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
         player = playerObject.transform;
         playerController = playerObject.GetComponent<PlayerController>();
+        enemyController = GetComponent<EnemyController>();
     }
+
+    // Animación de ataque: cada verdura la llama al empezar su Attack().
+    protected void PlayAttackAnimation() => enemyController?.PlayAttackAnimation();
 
     protected virtual void Update()
     {

@@ -6669,6 +6669,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoveInteraction
   stoveInteractionUI: {fileID: 749129405}
+  kitchenSounds: {fileID: 0}
   stoveDuration: 7
   remainingTime: 7
   isActive: 0
@@ -8315,6 +8316,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FaucetInteract
   faucetInteractionUI: {fileID: 590070181}
+  kitchenSounds: {fileID: 0}
+  waterVfx: {fileID: 0}
   puddles: {fileID: 1434160494}
   targetY: -0.32
   usedThisWave: 0

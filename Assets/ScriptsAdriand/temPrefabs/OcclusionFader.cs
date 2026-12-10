@@ -34,8 +34,13 @@ public class OcclusionFader : MonoBehaviour
             FadeableObject obj = hit.collider.GetComponentInParent<FadeableObject>();
             if (obj == null) continue;
 
-            Vector3 closest = hit.collider.bounds.ClosestPoint(player.position);
-            if (Vector3.Distance(closest, player.position) < interactDistance) continue;
+            // Si el jugador está justo al lado no lo desvanecemos, salvo que esté debajo
+            // (por ejemplo bajo la mesa): ahí la mesa lo tapa siempre y debe verse transparente.
+            Bounds b = hit.collider.bounds;
+            Vector3 p = player.position;
+            bool playerUnder = p.x > b.min.x && p.x < b.max.x && p.z > b.min.z && p.z < b.max.z && b.max.y > p.y + 1f;
+            Vector3 closest = b.ClosestPoint(p);
+            if (!playerUnder && Vector3.Distance(closest, p) < interactDistance) continue;
 
             current.Add(obj);
         }

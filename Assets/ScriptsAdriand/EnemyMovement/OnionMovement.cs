@@ -32,11 +32,10 @@ public class OnionMovement : EnemyChase
         if (distance > maxDistance) return player.position;
         if (distance >= minDistance) return transform.position;
 
-        // Muy cerca: se aleja (si no hay espacio en el NavMesh, se queda quieta).
+        // Muy cerca: se aleja. Recortamos la huida al suelo alcanzable
+        // para que en una esquina no busque un punto detrás de la pared.
         Vector3 flee = transform.position + away.normalized * fleeDistance;
-        return NavMesh.SamplePosition(flee, out NavMeshHit hit, 2f, agent.areaMask)
-            ? hit.position
-            : transform.position;
+        return ClampToReachable(transform.position, flee);
     }
 
     void LookAtPlayer()
