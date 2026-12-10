@@ -46,14 +46,15 @@ public abstract class EnemyAttack : MonoBehaviour
 
     protected abstract void Attack();
 
-    protected void DamagePlayer(float amount) => ApplyDamage(playerController, amount);
-
-    // Pública y estática para que la use también la capa de cebolla
-    public static void ApplyDamage(PlayerController target, float amount)
-    {   
-        if (target == null || Time.time < playerInvulnerableUntil) return;
+    protected bool DamagePlayer(float amount) => ApplyDamage(playerController, amount);
+    public static bool ApplyDamage(PlayerController target, float amount)
+    {
+        if (target == null || Time.time < playerInvulnerableUntil) return false;
         Debug.Log($"Daño: -{amount}  |  Frescura: {target.freshness:F1}");
         playerInvulnerableUntil = Time.time + InvulnerabilityTime;
         target.freshness = Mathf.Max(target.freshness - amount, 0f);
+        target.GetComponent<PlayerSounds>()?.PlayDamage();
+        return true;
     }
+
 }

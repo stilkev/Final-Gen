@@ -3562,6 +3562,11 @@ MonoBehaviour:
   forkText: {fileID: 755933469}
   kniveText: {fileID: 2118928713}
   spoonText: {fileID: 822463465}
+  normalSlotSprite: {fileID: 0}
+  selectedSlotSprite: {fileID: 0}
+  forkFrame: {fileID: 0}
+  kniveFrame: {fileID: 0}
+  spoonFrame: {fileID: 0}
 --- !u!114 &533667598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8303,7 +8308,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5429670700900748994, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5429670700900748994, guid: fbefdef04e1433348b423f1dc7acc8ff, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -9104,6 +9109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoveInteraction
   stoveInteractionUI: {fileID: 749129405}
+  kitchenSounds: {fileID: 0}
   stoveDuration: 7
   remainingTime: 7
   isActive: 0
@@ -10951,6 +10957,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FaucetInteract
   faucetInteractionUI: {fileID: 590070181}
+  kitchenSounds: {fileID: 0}
+  waterVfx: {fileID: 0}
   puddles: {fileID: 1434160494}
   targetY: -0.32
   usedThisWave: 0
@@ -12508,7 +12516,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3532010558427535153, guid: fabe658590456ab4baccb4152cae9b92, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7409647091112248126, guid: fabe658590456ab4baccb4152cae9b92, type: 3}
       propertyPath: m_LocalScale.x

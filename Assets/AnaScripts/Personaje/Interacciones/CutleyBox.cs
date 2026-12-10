@@ -101,6 +101,8 @@ public class CutleyBox : MonoBehaviour
                 break;
         }
 
+        player.GetComponent<PlayerSounds>().PlayPickup();
+
         //removes chosen cutlery from cutlery list. 
         cutleryCount.RemoveAt(randomIndex);
     }
