@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 
+
 public class PlayerController : MonoBehaviour
 {
     //Player stats 
@@ -11,6 +12,7 @@ public class PlayerController : MonoBehaviour
     private float speed = 5f;
     private float turnSpeed = 720f;
     private float jumpForce = 50;
+    private float mesonJumpForce = 25f;
     private float gravityModifier = 10;
     private float throwCooldown = 0.8f;           //Time player has to wait until next throw. 
     private float nextShootTime = 0f;             //moment player will be able to shoot again. 
@@ -30,6 +32,7 @@ public class PlayerController : MonoBehaviour
     //This bools will hep us to check if player is on ground or puddles, so they can jump or restores freshness. 
     public bool isOnGround;
     public bool isOnPuddle;
+    private bool isOnMeson;
 
     float contactTimer = 0; //tracks the time player is contact with Puddles.
 
@@ -44,18 +47,41 @@ public class PlayerController : MonoBehaviour
 
     //Stores player's rigid body.
     private Rigidbody rb;
+    private Collider playerCollider;
 
     // this prevents prefab to be created inside player's body. 
-    private float spawnForwardOffset = 5; 
-  
+    private float spawnForwardOffset = 1.5f;
+
+    private PlayerSounds playerSounds;
+
     private void Start()
-    {   
+    {
+        //Gets sounds script
+        playerSounds = GetComponent<PlayerSounds>();
+
         rb = GetComponent<Rigidbody>();
+        playerCollider = GetComponent<Collider>();
         Physics.gravity *= gravityModifier;
 
         //Enable player's actions seated on Unity.
         walkAction.Enable();
         jumpAction.Enable();
+
+        IgnoreCeilingObjects();
+    }
+
+    void IgnoreCeilingObjects()
+    {
+        Collider playerCollider = GetComponent<Collider>();
+        if (playerCollider == null) return;
+
+        foreach (GameObject ceilingObj in GameObject.FindGameObjectsWithTag("Techo"))
+        {
+            foreach (Collider col in ceilingObj.GetComponentsInChildren<Collider>(true))
+            {
+                Physics.IgnoreCollision(playerCollider, col, true);
+            }
+        }
     }
 
     void Update()
@@ -64,6 +90,7 @@ public class PlayerController : MonoBehaviour
         Walk(); //Line 80 
         Jump(); //Line 106
         Shoot(); //Line 161
+        Death(); // Line 276
     }
 
     void Freshness ()
@@ -110,8 +137,11 @@ public class PlayerController : MonoBehaviour
         //Jump if player is touching ground and spacebar is pressed.
         if (isOnGround && jumpAction.triggered)
         {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            float appliedJumpForce = isOnMeson ? mesonJumpForce : jumpForce;
+            rb.AddForce(Vector3.up * appliedJumpForce, ForceMode.Impulse);
             isOnGround = false;
+            isOnMeson = false;
+            playerSounds.PlayJump();
         }
     }
 
@@ -121,6 +151,22 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isOnGround = true;
+            isOnMeson = false;
+        }
+        else if (collision.gameObject.CompareTag("Meson"))
+        {
+            isOnGround = true;
+            isOnMeson = true;
+        }
+    }
+
+    //This will help us to call the PlayerSounds to play puddle's enter just once.
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Puddle"))
+        {
+            contactTimer = 0f;
+            playerSounds.PlayPuddleEnter();
         }
     }
 
@@ -146,6 +192,7 @@ public class PlayerController : MonoBehaviour
             freshness = Mathf.Min(freshness + 25, 100); //prevents freshness from exceed 100.
             contactTimer = 0f;
             isOnPuddle = false;
+            playerSounds.PlayPuddleHeal();
             Destroy(other.gameObject);
         }
     }
@@ -155,6 +202,7 @@ public class PlayerController : MonoBehaviour
     {
         if (!other.CompareTag("Puddle")) return;
 
+        contactTimer = 0f;
         isOnPuddle = false;
     }
 
@@ -173,26 +221,29 @@ public class PlayerController : MonoBehaviour
 
         //If there is no prefab to throw, return. 
         if (cutleryPrefab == null) return;
-        Debug.Log("Mouse was clicked");
 
         //creates a ray from camera to player's click. 
         Ray cameraRay = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
         //Final point to throw prefab.
-        Vector3 targetPoint;
+        Vector3 targetPoint = cameraRay.GetPoint(300f);
+        float closestDist = float.MaxValue;
 
-        //if ray hits a gameobject within 100f, stores that in targetPoint. 
-        if (Physics.Raycast(cameraRay, out RaycastHit hit, 100f))
+        // Ignore triggers, Ignore Raycast layer, player's own collider, and ceiling objects
+        RaycastHit[] hits = Physics.RaycastAll(cameraRay, 300f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        foreach (RaycastHit hit in hits)
         {
-            targetPoint = hit.point;
-        }
-        else
-        {
-            targetPoint = cameraRay.GetPoint(100f);
+            if (hit.collider.transform.IsChildOf(transform)) continue;
+            if (hit.collider.CompareTag("Techo")) continue;
+            if (hit.distance < closestDist)
+            {
+                closestDist = hit.distance;
+                targetPoint = hit.point;
+            }
         }
 
-        //stores the origin = player's position with 1f offset. 
-        Vector3 origin = transform.position + Vector3.up * 1f;
+        //stores the origin = player's position with 0.85f offset. 
+        Vector3 origin = transform.position + Vector3.up * 0.85f;
 
         //Create a vector with magnitude 1 to maintain the direction.
         Vector3 direction = (targetPoint - origin).normalized;
@@ -201,11 +252,36 @@ public class PlayerController : MonoBehaviour
         Ray playerRay = new Ray(origin, direction);
         Debug.DrawRay(playerRay.origin, playerRay.direction * 100f, Color.red, 2f);
 
+        // rotates player to teh shoot direction.
+        Vector3 lookDirection = direction;
+        lookDirection.y = 0f;
+        if (lookDirection.sqrMagnitude > 0.001f)
+        {
+            transform.rotation = Quaternion.LookRotation(lookDirection);
+        }
+
+        //Player shoot sound:
+        playerSounds.PlayThrow();
+
         //Creates vector which we will use to spawn prefab with the offset created at beginning.
         Vector3 spawnPos = origin + direction * spawnForwardOffset;
+        spawnPos.y = Mathf.Max(spawnPos.y, transform.position.y + 0.1f);
 
         //shoots.
-        Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
+        GameObject spawned = Instantiate(cutleryPrefab, spawnPos, Quaternion.LookRotation(direction));
+        if (playerCollider != null)
+        {
+            foreach (Collider projCol in spawned.GetComponentsInChildren<Collider>(true))
+            {
+                Physics.IgnoreCollision(projCol, playerCollider, true);
+            }
+        }
+
+        CutleryPickup pickup = spawned.GetComponent<CutleryPickup>();
+        if (pickup != null)
+        {
+            pickup.NotifyThrownBy(playerCollider, 0.45f);
+        }
 
         //starts cooldown for next shoot.
         nextShootTime = Time.time + throwCooldown;
@@ -242,5 +318,10 @@ public class PlayerController : MonoBehaviour
         if (weaponIndex == 0) cutleryPrefab = forkPrefab;
         else if (weaponIndex == 1) cutleryPrefab = knivePrefab;
         else if (weaponIndex == 2) cutleryPrefab = spoonPrefab;
+    }
+
+    void Death()
+    {
+        if(freshness <= 0) playerSounds.PlayDeath();
     }
 }
