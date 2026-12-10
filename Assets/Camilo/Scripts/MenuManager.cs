@@ -12,6 +12,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject creditsMenu;
     [SerializeField] private GameObject optionsMenu;
+    [SerializeField] private GameObject instructionsMenu;
 
     [Header("Main Menu Buttons")]
     [SerializeField] private Button buttonPlay;
@@ -49,14 +50,18 @@ public class MenuManager : MonoBehaviour
             returnOptionsButton.onClick.AddListener(ShowMainMenu);
         }
 
-        soundOptionsButton.onClick.AddListener(ShowSoundPanel);
-        informationOptionsButton.onClick.AddListener(ShowInformationPanel);
+        if (soundOptionsButton != null)
+            soundOptionsButton.onClick.AddListener(ShowSoundPanel);
+
+        if (informationOptionsButton != null)
+            informationOptionsButton.onClick.AddListener(ShowInstructionsMenu);
     }
 
     private void InitializeMenu()
     {
         creditsMenu.SetActive(false);
         optionsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(false);
         mainMenu.SetActive(true);
     }
 
@@ -73,6 +78,7 @@ public class MenuManager : MonoBehaviour
 
         creditsMenu.SetActive(false);
         optionsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(false);
         mainMenu.SetActive(true);
     }
 
@@ -82,6 +88,7 @@ public class MenuManager : MonoBehaviour
 
         mainMenu.SetActive(false);
         optionsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(false);
         creditsMenu.SetActive(true);
     }
 
@@ -91,9 +98,20 @@ public class MenuManager : MonoBehaviour
 
         mainMenu.SetActive(false);
         creditsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(false);
         optionsMenu.SetActive(true);
 
         ActivateSoundPanel();
+    }
+
+    public void ShowInstructionsMenu()
+    {
+        menuAudio?.PlayClick();
+
+        mainMenu.SetActive(false);
+        creditsMenu.SetActive(false);
+        optionsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(true);
     }
 
     public void ShowSoundPanel()
@@ -138,6 +156,6 @@ public class MenuManager : MonoBehaviour
             soundOptionsButton.onClick.RemoveListener(ShowSoundPanel);
 
         if (informationOptionsButton != null)
-            informationOptionsButton.onClick.RemoveListener(ShowInformationPanel);
+            informationOptionsButton.onClick.RemoveListener(ShowInstructionsMenu);
     }
 }
