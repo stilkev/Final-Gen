@@ -165,6 +165,7 @@ public class PlayerController : MonoBehaviour
     {
         if (other.CompareTag("Puddle"))
         {
+            contactTimer = 0f;
             playerSounds.PlayPuddleEnter();
         }
     }
@@ -201,6 +202,7 @@ public class PlayerController : MonoBehaviour
     {
         if (!other.CompareTag("Puddle")) return;
 
+        contactTimer = 0f;
         isOnPuddle = false;
     }
 
