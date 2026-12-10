@@ -70,6 +70,11 @@ public class InstructionsMenuController : MonoBehaviour
         UpdateNavigationUI();
     }
 
+    public void SetReturnTarget(GameObject target)
+    {
+        returnMenu = target;
+    }
+
     public void CloseMenu()
     {
         menuAudio?.PlayBack();

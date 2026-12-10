@@ -29,6 +29,7 @@ public class PauseMenuManager : MonoBehaviour
     [Header("Internal Options Panels")]
     [SerializeField] private GameObject soundPanel;
     [SerializeField] private GameObject informationPanel;
+    [SerializeField] private GameObject instructionsMenu;
 
     [Header("Gameplay Actions")]
     [SerializeField] private UnityEvent onResumeGame = new UnityEvent();
@@ -62,10 +63,15 @@ public class PauseMenuManager : MonoBehaviour
         BindButton(exitButton, ExitGame, nameof(exitButton));
         BindButton(returnMainMenuButton, ShowPauseMenu,
             nameof(returnMainMenuButton));
-        BindButton(soundOptionsButton, ShowSoundPanel,
-            nameof(soundOptionsButton));
-        BindButton(informationOptionsButton, ShowInformationPanel,
-            nameof(informationOptionsButton));
+        if (soundOptionsButton != null)
+            soundOptionsButton.onClick.AddListener(ShowSoundPanel);
+        if (informationOptionsButton != null)
+        {
+            if (instructionsMenu != null)
+                informationOptionsButton.onClick.AddListener(ShowInstructionsMenu);
+            else
+                informationOptionsButton.onClick.AddListener(ShowInformationPanel);
+        }
     }
 
     private void UnregisterButtons()
@@ -77,6 +83,7 @@ public class PauseMenuManager : MonoBehaviour
         UnbindButton(returnMainMenuButton, ShowPauseMenu);
         UnbindButton(soundOptionsButton, ShowSoundPanel);
         UnbindButton(informationOptionsButton, ShowInformationPanel);
+        UnbindButton(informationOptionsButton, ShowInstructionsMenu);
     }
 
     private void BindButton(Button button, UnityAction action, string fieldName)
@@ -99,8 +106,23 @@ public class PauseMenuManager : MonoBehaviour
     public void InitializeMenu()
     {
         SetPanelState(optionsPanel, false, nameof(optionsPanel));
+        if (instructionsMenu != null) instructionsMenu.SetActive(false);
         SetPanelState(buttonsOptionPanel, true, nameof(buttonsOptionPanel));
         ActivateSoundPanel();
+    }
+
+    public void ShowInstructionsMenu()
+    {
+        menuAudio?.PlayClick();
+        SetPanelState(buttonsOptionPanel, false, nameof(buttonsOptionPanel));
+        SetPanelState(optionsPanel, false, nameof(optionsPanel));
+        if (instructionsMenu != null)
+        {
+            var ctrl = instructionsMenu.GetComponent<InstructionsMenuController>();
+            if (ctrl != null) ctrl.SetReturnTarget(buttonsOptionPanel);
+            instructionsMenu.SetActive(true);
+            instructionsMenu.transform.SetAsLastSibling();
+        }
     }
 
     public void ShowOptionsMenu()
@@ -134,8 +156,9 @@ public class PauseMenuManager : MonoBehaviour
 
     private void ActivateSoundPanel()
     {
-        SetPanelState(informationPanel, false, nameof(informationPanel));
-        SetPanelState(soundPanel, true, nameof(soundPanel));
+        if (informationPanel != null) informationPanel.SetActive(false);
+        if (soundPanel != null && soundPanel != optionsPanel)
+            soundPanel.SetActive(true);
     }
 
     public void ResumeGame()
