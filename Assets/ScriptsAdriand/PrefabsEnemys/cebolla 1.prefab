@@ -534,6 +534,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f6bbe251b4a0027439ab17f420a7dca8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8237620563384414189}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f6bbe251b4a0027439ab17f420a7dca8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6690893613813771905}
     - targetCorrespondingSourceObject: {fileID: -526721822481896263, guid: f6bbe251b4a0027439ab17f420a7dca8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2113042664988816184}
@@ -758,6 +761,23 @@ MonoBehaviour:
   attackClip: {fileID: 8300000, guid: 0503f8dbc3d2da74cbaf90d535761785, type: 3}
   damageClip: {fileID: 8300000, guid: 0f3713106a79bdc438d0b8dc8779bbd4, type: 3}
   deathClip: {fileID: 8300000, guid: c9ccf76adc8d9d24ca3ed49072eb6195, type: 3}
+--- !u!114 &6690893613813771905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8198862766977280676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ab97c35197595f4f87cd44ef802f7cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathFX
+  burstPrefab: {fileID: 5640020294147398599, guid: 8ede1d51bccea52479be2995d5c92ce2, type: 3}
+  stainPrefab: {fileID: 8799833085048428311, guid: 4ad091d73f043684c9f5b3cf8b630627, type: 3}
+  inflateTime: 0.15
+  inflateScale: 1.2
+  stainHeight: 0.03
 --- !u!4 &8828153217258565662 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f6bbe251b4a0027439ab17f420a7dca8, type: 3}

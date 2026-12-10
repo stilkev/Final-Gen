@@ -77,6 +77,9 @@ public class EnemyController : MonoBehaviour
             col.enabled = false;    
         }
 
+        // Lanzamos el efecto de muerte si el enemigo tiene uno.
+        if (TryGetComponent(out EnemyDeathFX deathFX)) deathFX.Play();
+
         Destroy(gameObject, destroyDelay);
     }
     [ContextMenu("Probar daño (10)")]

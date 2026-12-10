@@ -568,6 +568,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 887762414324896831}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5894186847971117080}
     - targetCorrespondingSourceObject: {fileID: 2370068064125428798, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2672021302524674133}
@@ -861,6 +864,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &5894186847971117080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5797682727323822090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ab97c35197595f4f87cd44ef802f7cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathFX
+  burstPrefab: {fileID: 1730869565986836395, guid: f216e43ecf2f3cb4ba0152b8120491c8, type: 3}
+  stainPrefab: {fileID: 3046204676369539258, guid: 9c65959877c99924f9d2b5d69ab1484a, type: 3}
+  inflateTime: 0.15
+  inflateScale: 1.25
+  stainHeight: 0.03
 --- !u!4 &6574781658795193008 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 22b79eca2d35f41458c1d4a38f196ee8, type: 3}
