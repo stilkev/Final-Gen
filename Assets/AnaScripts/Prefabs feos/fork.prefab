@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 8538167085714516647}
   - component: {fileID: -239832858779860543}
   - component: {fileID: 4151801529809343538}
-  - component: {fileID: 7833874899353728824}
   m_Layer: 0
   m_Name: fork
   m_TagString: Untagged
@@ -171,24 +170,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CutleryPickup
   cutleryType: 0
   player: {fileID: 0}
---- !u!114 &7833874899353728824
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7929892465778939777}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f98067be52727af49961c9693f6a6ef5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Cutlerysounds
-  audioSource: {fileID: 0}
-  pickupClips:
-  - {fileID: 8300000, guid: c57e90fe69eb8864f8969883d6e24a84, type: 3}
-  - {fileID: 8300000, guid: 0c291e9a46ee3d8419b18559c08bdb22, type: 3}
-  minPitch: 0.95
-  maxPitch: 1.05
 --- !u!1001 &7101813687619949712
 PrefabInstance:
   m_ObjectHideFlags: 0

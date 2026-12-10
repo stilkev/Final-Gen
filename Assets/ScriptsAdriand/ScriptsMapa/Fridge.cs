@@ -7,7 +7,6 @@ public class Fridge : MonoBehaviour
     [SerializeField] Transform door; 
     [SerializeField] float doorOpenAngle = 100f;
     [SerializeField] GameObject victoryPanel;
-    [SerializeField] GameObject pulseBanner;
     [SerializeField] AudioSource warningSound;
     [SerializeField] Color warningColor = Color.red; 
     [SerializeField] float warningDuration = 1.5f;
@@ -26,10 +25,6 @@ public class Fridge : MonoBehaviour
         {
             victoryPanel.SetActive(false); 
         }
-        if (pulseBanner != null)
-        {
-            pulseBanner.SetActive(false);
-        }
     } 
     
     // Los textos de la oleada ahora los muestra WaveHUD; la nevera solo avisa, tiembla y se abre
@@ -40,10 +35,6 @@ public class Fridge : MonoBehaviour
 
     IEnumerator Warn(float duration)
     {
-        if (pulseBanner != null)
-        {
-            pulseBanner.SetActive(true);
-        }
         if (warningSound != null)
         {
             warningSound.Play();
@@ -71,10 +62,6 @@ public class Fridge : MonoBehaviour
         if (fridgeRenderer != null)
         {
             fridgeRenderer.material.color = originalColor;
-        }
-        if (pulseBanner != null)
-        {
-            pulseBanner.SetActive(false);
         }
     }
 

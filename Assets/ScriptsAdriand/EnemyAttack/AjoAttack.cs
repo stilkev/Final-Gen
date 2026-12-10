@@ -6,12 +6,10 @@ public class AjoAttack : EnemyAttack
     [SerializeField] float smellRadius = 3.5f;
     [SerializeField] float pushSpeed = 6f;
     [SerializeField] Transform smellVisual;
-    private PlayerSounds playerSounds;
 
     protected override void Awake()
     {
         base.Awake();
-        playerSounds = player.GetComponent<PlayerSounds>();
         range = smellRadius;
 
         NavMeshAgent agent = GetComponent<NavMeshAgent>();
@@ -31,13 +29,7 @@ public class AjoAttack : EnemyAttack
         player.Translate(away.normalized * pushSpeed * Time.deltaTime, Space.World);
     }
 
-    protected override void Attack()
-    {
-        if (DamagePlayer(damage))
-        {
-            playerSounds?.PlaySniff();
-        }
-    }
+    protected override void Attack() => DamagePlayer(damage);
 
     void OnDrawGizmosSelected()
     {
