@@ -2,7 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Capa que lanza la cebolla: hace daño y nubla la cámara un momento.
 [RequireComponent(typeof(Rigidbody))]
 public class OnionLayer : MonoBehaviour
 {
@@ -10,18 +9,18 @@ public class OnionLayer : MonoBehaviour
     [SerializeField] float damage = 5f;
     [SerializeField] float lifetime = 4f;
 
-    // Efecto borroso al golpear al jugador.
+    [Header("Efecto borroso")]
     [SerializeField] string blurVolumeName = "VolumenBorroso";
     [SerializeField] float blurDuration = 2f;
     [SerializeField] float blurFadeTime = 0.5f;
-    [SerializeField, Range(0f, 1f)] float blurWeight = 0.6f;
-    [SerializeField] float blurImmunity = 3f;
+    [SerializeField, Range(0f, 1f)] float blurWeight = 0.6f;   // intensidad del borroso (60%)
+    [SerializeField] float blurImmunity = 3f;                   // segundos sin poder volver a nublarse
 
-    // Compartido por todas las capas: hasta cuándo el jugador es inmune al borroso.
+    // Compartido por todas las capas: hasta cuándo el jugador es inmune al borroso
     static float blurImmuneUntil;
     static bool blurActive;
 
-    // Reiniciamos los estáticos al entrar en Play (por si el Domain Reload está desactivado).
+    // Reinicia los estáticos al entrar en Play (por si el Domain Reload está desactivado)
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetBlurState()
     {
@@ -29,7 +28,6 @@ public class OnionLayer : MonoBehaviour
         blurActive = false;
     }
 
-    // La llama OnionAttack para aplicar el multiplicador de la oleada.
     public void MultiplyDamage(float multiplier) => damage *= multiplier;
 
     bool hit;
@@ -50,7 +48,7 @@ public class OnionLayer : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        // No usamos CompareTag("Enemy"): el tag no existe en el TagManager y Unity daría error.
+        // No usamos CompareTag("Enemy"): el tag no existe en el TagManager y Unity daría error
         if (hit || other.isTrigger || other.GetComponentInParent<EnemyController>() != null) return;
 
         PlayerController pc = other.GetComponentInParent<PlayerController>();
@@ -60,7 +58,7 @@ public class OnionLayer : MonoBehaviour
             hit = true;
             HideLayer();
 
-            // Durante el borroso o la inmunidad posterior no se vuelve a nublar la cámara.
+            // Durante el borroso o la inmunidad posterior no se vuelve a nublar la cámara
             if (blurActive || Time.time < blurImmuneUntil)
             {
                 Destroy(gameObject);
@@ -74,7 +72,6 @@ public class OnionLayer : MonoBehaviour
         Destroy(gameObject);
     }
 
-    // Escondemos la capa sin destruirla para que la corrutina del borroso siga viva.
     void HideLayer()
     {
         GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
@@ -94,12 +91,10 @@ public class OnionLayer : MonoBehaviour
             yield break;
         }
 
-        // Activamos el borroso y lo mantenemos un rato.
         blurActive = true;
         volume.weight = blurWeight;
         yield return new WaitForSeconds(blurDuration);
 
-        // Lo quitamos poco a poco.
         float t = 0f;
         while (t < blurFadeTime)
         {

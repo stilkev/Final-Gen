@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Base de los ataques de todos los enemigos. Cada verdura implementa su propio Attack().
 public abstract class EnemyAttack : MonoBehaviour
 {
     [SerializeField] protected float damage = 10f;
@@ -13,7 +12,7 @@ public abstract class EnemyAttack : MonoBehaviour
 
     protected bool IsAttacking { get; set; }
 
-    // Invulnerabilidad compartida por todos los enemigos: 0.5 s después de cada golpe.
+    // Invulnerabilidad compartida por todos los enemigos: 0.5 s después de cada golpe
     const float InvulnerabilityTime = 0.5f;
     static float playerInvulnerableUntil;
 
@@ -26,13 +25,12 @@ public abstract class EnemyAttack : MonoBehaviour
 
     protected virtual void Update()
     {
-        // Atacamos solo si no está ocupado, pasó el cooldown, tiene turno y está en rango.
         if (IsAttacking || Time.time < nextAttackTime || !HasAttackTurn() || !CanAttack()) return;
         nextAttackTime = Time.time + cooldown;
         Attack();
     }
 
-    // La usa el WaveManager al aparecer el enemigo para que pegue más fuerte.
+    // La usa el WaveManager al aparecer el enemigo
     protected float DamageMultiplier { get; private set; } = 1f;
     public void SetDamageMultiplier(float multiplier)
     {
@@ -40,7 +38,7 @@ public abstract class EnemyAttack : MonoBehaviour
         damage *= multiplier;
     }
 
-    // Máximo 3 atacantes a la vez (AttackLimiter).
+    // Máximo 3 atacantes a la vez (AttackLimiter)
     protected bool HasAttackTurn() => AttackLimiter.CanAttack(transform, player.position);
 
     protected virtual bool CanAttack() =>
@@ -50,9 +48,9 @@ public abstract class EnemyAttack : MonoBehaviour
 
     protected void DamagePlayer(float amount) => ApplyDamage(playerController, amount);
 
-    // Pública y estática para que la use también la capa de cebolla.
+    // Pública y estática para que la use también la capa de cebolla
     public static void ApplyDamage(PlayerController target, float amount)
-    {
+    {   
         if (target == null || Time.time < playerInvulnerableUntil) return;
         Debug.Log($"Daño: -{amount}  |  Frescura: {target.freshness:F1}");
         playerInvulnerableUntil = Time.time + InvulnerabilityTime;

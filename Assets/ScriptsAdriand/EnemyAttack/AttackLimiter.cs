@@ -9,7 +9,7 @@ public static class AttackLimiter
 
     static readonly List<Transform> enemies = new List<Transform>();
 
-    // Limpiamos la lista al entrar en Play (por si el Domain Reload está desactivado).
+    // Limpia la lista al entrar en Play (por si el Domain Reload está desactivado)
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetList() => enemies.Clear();
 
@@ -20,7 +20,7 @@ public static class AttackLimiter
 
     public static void Unregister(Transform enemy) => enemies.Remove(enemy);
 
-    // Puede atacar si hay menos de MaxAttackers enemigos más cerca del jugador que él.
+    // Puede atacar si hay menos de MaxAttackers enemigos más cerca del jugador que él
     public static bool CanAttack(Transform enemy, Vector3 playerPosition)
     {
         float myDistance = (enemy.position - playerPosition).sqrMagnitude;

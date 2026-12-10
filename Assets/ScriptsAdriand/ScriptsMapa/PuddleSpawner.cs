@@ -7,11 +7,12 @@ public class PuddleSpawner : MonoBehaviour
 {
     [SerializeField] GameObject puddlePrefab;
     [SerializeField] Transform[] puddlePoints;
+    [Tooltip("Si la pausa empieza con menos frescura que este porcentaje, aparece un charco extra")]
     [SerializeField, Range(0f, 100f)] float extraBelowFreshness = 30f;
     [SerializeField] float maxFreshness = 100f;
     [SerializeField] PlayerController player;
 
-    // Qué charco hay en cada punto, para no poner dos en el mismo sitio.
+    // Qué charco hay en cada punto, para no poner dos en el mismo sitio
     readonly Dictionary<Transform, GameObject> placed = new Dictionary<Transform, GameObject>();
 
     void Awake()
@@ -19,7 +20,7 @@ public class PuddleSpawner : MonoBehaviour
         if (player == null) player = FindFirstObjectByType<PlayerController>();
     }
 
-    // La llama el WaveManager al empezar una oleada.
+    // La llama el WaveManager al empezar una oleada
     public void OnWaveStarted(int amount)
     {
         List<Transform> free = FreePoints();
@@ -31,14 +32,14 @@ public class PuddleSpawner : MonoBehaviour
         }
     }
 
-    // La llama el WaveManager al empezar una pausa.
+    // La llama el WaveManager al empezar una pausa
     public void OnPauseStarted()
     {
         if (player == null) return;
         float percent = player.freshness / maxFreshness * 100f;
         if (percent >= extraBelowFreshness) return;
 
-        // Ayuda silenciosa: un charco en el punto libre más cercano al jugador.
+        // Ayuda silenciosa: un charco en el punto libre más cercano al jugador
         Transform nearest = null;
         float nearestDistance = float.MaxValue;
         foreach (Transform point in FreePoints())
@@ -53,14 +54,13 @@ public class PuddleSpawner : MonoBehaviour
         if (nearest != null) Place(nearest);
     }
 
-    // Puntos que no tienen charco ahora mismo.
     List<Transform> FreePoints()
     {
         List<Transform> free = new List<Transform>();
         foreach (Transform point in puddlePoints)
         {
             if (point == null) continue;
-            // Si el charco de ese punto ya se usó (se destruye), el punto vuelve a estar libre.
+            // Si el charco de ese punto ya se usó (se destruye), el punto vuelve a estar libre
             if (placed.TryGetValue(point, out GameObject puddle) && puddle != null) continue;
             free.Add(point);
         }

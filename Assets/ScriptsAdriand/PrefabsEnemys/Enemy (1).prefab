@@ -17,7 +17,6 @@ GameObject:
   - component: {fileID: 1817489202711623798}
   - component: {fileID: 3962516713339575389}
   - component: {fileID: 786226204287438322}
-  - component: {fileID: 1374960419606453064}
   m_Layer: 0
   m_Name: Enemy (1)
   m_TagString: Enemy
@@ -142,7 +141,7 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4596371376434253027}
   m_Enabled: 1
-  m_AgentTypeID: -1372625422
+  m_AgentTypeID: 0
   m_Radius: 0.5000002
   m_Speed: 3
   m_Acceleration: 8
@@ -185,9 +184,6 @@ MonoBehaviour:
   speed: 3
   repathInterval: 0.25
   attackRange: 3
-  maxHeightDifference: 0.8
-  jumpHeight: 1.5
-  jumpDuration: 0.5
 --- !u!114 &786226204287438322
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,24 +206,6 @@ MonoBehaviour:
     m_Bits: 1
   warningIndicatorPrefab: {fileID: 2417274904758486437, guid: 910839c4065ea954181aed05eec5fc90, type: 3}
   juiceStainPrefab: {fileID: 4206761887696772, guid: a3c5f5d3e484b284dbab5a43c32770f2, type: 3}
---- !u!114 &1374960419606453064
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4596371376434253027}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ab97c35197595f4f87cd44ef802f7cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathFX
-  burstPrefab: {fileID: 1914927083391306509, guid: 7aa7b7a528e5d9d44a75ff739bf66ca4, type: 3}
-  stainPrefab: {fileID: 2573847851048809561, guid: 3e543728171cd8442bb2498da7044d60, type: 3}
-  inflateTime: 0.15
-  inflateScale: 1.35
-  maxGroundDistance: 20
-  stainHeight: 0.03
 --- !u!1 &4866485167271004845
 GameObject:
   m_ObjectHideFlags: 0
