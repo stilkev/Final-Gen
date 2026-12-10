@@ -5,10 +5,10 @@ using UnityEngine;
 public class WaveHUD : MonoBehaviour
 {
     [SerializeField] WaveManager waveManager;
-    [SerializeField] TMP_Text waveNumberText;   // "OLEADA 1 / 3"
-    [SerializeField] TMP_Text waveNameText;     // "Calentamiento"
-    [SerializeField] TMP_Text timerText;        // "00:48"
-    [SerializeField] TMP_Text remainingText;    // "6 restantes"
+    [SerializeField] TMP_Text waveNumberText;
+    [SerializeField] TMP_Text waveNameText;
+    [SerializeField] TMP_Text timerText;
+    [SerializeField] TMP_Text remainingText;
 
     void Update()
     {
@@ -17,15 +17,17 @@ public class WaveHUD : MonoBehaviour
 
         SetText(waveNumberText, $"OLEADA {waveManager.WaveNumber} / {waveManager.TotalWaves}");
 
+        // Al terminar dejamos el reloj congelado.
         if (waveManager.Finished)
         {
             SetText(waveNameText, "¡Llegaste a la nevera!");
             SetText(remainingText, "0 restantes");
-            return; // el reloj se queda congelado
+            return;
         }
 
+        // Mostramos solo los enemigos que están en el mapa.
         SetText(waveNameText, waveManager.InPause ? "Descanso" : waveManager.WaveName);
-        SetText(remainingText, $"{waveManager.Alive} restantes");   // solo los que están en el mapa
+        SetText(remainingText, $"{waveManager.Alive} restantes");
 
         // Pausa: cuenta atrás (redondea hacia arriba). Oleada: tiempo jugado.
         float t = waveManager.TimerSeconds;
@@ -33,7 +35,7 @@ public class WaveHUD : MonoBehaviour
         SetText(timerText, $"{seconds / 60:00}:{seconds % 60:00}");
     }
 
-    // Solo cambia el texto si es distinto, para no regenerar la malla cada frame
+    // Solo cambiamos el texto si es distinto, para no regenerarlo cada frame.
     static void SetText(TMP_Text text, string value)
     {
         if (text != null && text.text != value) text.text = value;

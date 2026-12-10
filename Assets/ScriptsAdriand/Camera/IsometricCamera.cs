@@ -21,16 +21,19 @@ public class IsometricCamera : MonoBehaviour
     {
         if (target == null) return;
 
+        // Calculamos hacia dónde se movió el jugador en este frame.
         Vector3 move = target.position - lastTargetPos;
         move.y = 0f;
         lastTargetPos = target.position;
 
+        // Adelantamos la cámara en esa dirección (o volvemos al centro si está quieto).
         Vector3 lookAheadGoal = move.sqrMagnitude > 0.00001f
             ? move.normalized * lookAheadDistance
             : Vector3.zero;
 
         lookAhead = Vector3.Lerp(lookAhead, lookAheadGoal, lookAheadSpeed * Time.deltaTime);
 
+        // Movemos la cámara suavemente manteniendo su ángulo.
         Vector3 desired = target.position + lookAhead - transform.forward * distance;
         transform.position = Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime);
     }

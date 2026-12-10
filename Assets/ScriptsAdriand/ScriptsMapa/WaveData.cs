@@ -1,8 +1,10 @@
 using UnityEngine;
 
+// Datos de una oleada. Se crea desde Create > Juego > Datos de oleada.
 [CreateAssetMenu(fileName = "Oleada", menuName = "Juego/Datos de oleada")]
 public class WaveData : ScriptableObject
 {
+    // Grupo de enemigos que aparece junto.
     [System.Serializable]
     public class Pulse
     {
@@ -10,11 +12,16 @@ public class WaveData : ScriptableObject
         public float delayBefore = 3f;
     }
 
-    public string waveName = "Oleada";      // nombre que se ve en el HUD
+    // Nombre que se ve en el HUD.
+    public string waveName = "Oleada";
     public Pulse[] pulses;
     public int maxAlive = 4;
+
+    // Qué tan fuertes salen los enemigos en esta oleada.
     public float speedMultiplier = 1f;
-    public float lifeMultiplier = 1f;     // vida de los enemigos en esta oleada
-    public float damageMultiplier = 1f;   // daño de los enemigos en esta oleada
-    public int guaranteedPuddles = 2;     // charcos de curación al empezar la oleada
+    public float lifeMultiplier = 1f;
+    public float damageMultiplier = 1f;
+
+    // Charcos de curación al empezar la oleada.
+    public int guaranteedPuddles = 2;
 }
