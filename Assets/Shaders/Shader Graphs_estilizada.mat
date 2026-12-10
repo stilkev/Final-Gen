@@ -53,7 +53,7 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _maskScale: 0.5
+    - _maskScale: 0.211
     - _opacity: 0
     - _refraction: 0.038
     - _scale: 200

@@ -8,10 +8,9 @@ public class StoveInteraction : MonoBehaviour
 {
     //HUD references:
     public GameObject stoveInteractionUI;
-    public KitchenSounds kitchenSounds;
 
-    public float stoveDuration = 14f;
-    public float remainingTime = 14f;
+    public float stoveDuration = 7f;
+    public float remainingTime = 7f;
     public bool isActive = false;
     public bool usedThisWave = false;
 
@@ -52,7 +51,6 @@ public class StoveInteraction : MonoBehaviour
             usedThisWave = true;
             isActive = true;
             fire.SetActive(true);
-            kitchenSounds?.PlayStove();
             if (turnOffCoroutine != null) StopCoroutine(turnOffCoroutine);
             turnOffCoroutine = StartCoroutine(TurnOffStove());
         }
