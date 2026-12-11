@@ -118,7 +118,7 @@ public class MenuManager : MonoBehaviour
 
         SkipMainMenuOnLoad = true;
         Time.timeScale = 1f;
-        SceneManager.LoadScene("AnaScene3");
+        SceneManager.LoadScene("LevelConUI");
     }
 
     private void SetGameplayHUDsActive(bool active)
