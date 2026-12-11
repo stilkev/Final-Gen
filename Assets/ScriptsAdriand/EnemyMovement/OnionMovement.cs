@@ -28,9 +28,8 @@ public class OnionMovement : EnemyChase
         if (distance >= minDistance) return transform.position; // en rango: se queda quieto
 
         Vector3 flee = transform.position + away.normalized * fleeDistance; // se aleja
-        return NavMesh.SamplePosition(flee,out NavMeshHit hit, 2f, agent.areaMask)
-        ? hit.position 
-        : transform.position; // si no hay espacio se queda quieto
+        // Solo huye a un sitio al que llegue andando; si no hay espacio se queda quieto.
+        return ClampToReachable(transform.position, flee);
     }
     
     void LookAtPlayer()

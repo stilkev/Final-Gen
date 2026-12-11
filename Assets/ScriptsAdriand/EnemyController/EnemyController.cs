@@ -22,7 +22,15 @@ public class EnemyController : MonoBehaviour
 
     private EnemySoundsBase enemySounds;
     Collider col;
-    
+
+    [Header("Animaciones")]
+    // Si lo dejamos vacío, buscamos el Animator en el modelo hijo.
+    [SerializeField] Animator animator;
+    [SerializeField] string attackTrigger = "Attack";
+    [SerializeField] string damageTrigger = "Damage";
+    [SerializeField] string jumpTrigger = "Jump";
+    [SerializeField] string speedParam = "Speed";
+
     protected virtual void Awake()
     {
         movement = GetComponent<EnemyChase>();
@@ -30,6 +38,35 @@ public class EnemyController : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         col = GetComponentInChildren<Collider>();
         enemySounds = GetComponent<EnemySoundsBase>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+    }
+
+    // Lo llaman los scripts de ataque de cada enemigo.
+    public void PlayAttackAnimation()
+    {
+        if (!IsDead) SetAnimTrigger(attackTrigger);
+    }
+
+    // Lo llama TomateMovement al saltar a un mueble.
+    public void PlayJumpAnimation()
+    {
+        if (!IsDead) SetAnimTrigger(jumpTrigger);
+    }
+
+    // Lanzamos el trigger solo si el Animator lo tiene, así no salen avisos en consola.
+    void SetAnimTrigger(string trigger)
+    {
+        if (HasParam(trigger, AnimatorControllerParameterType.Trigger)) animator.SetTrigger(trigger);
+    }
+
+    bool HasParam(string param, AnimatorControllerParameterType type)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null || string.IsNullOrEmpty(param)) return false;
+        foreach (AnimatorControllerParameter p in animator.parameters)
+        {
+            if (p.type == type && p.name == param) return true;
+        }
+        return false;
     }
 
     // La usa el WaveManager al aparecer el enemigo
@@ -46,7 +83,11 @@ public class EnemyController : MonoBehaviour
             Die();
         }
 
-        else enemySounds?.PlayDamage();
+        else
+        {
+            enemySounds?.PlayDamage();
+            SetAnimTrigger(damageTrigger);
+        }
     }
 
     protected virtual void Die()
@@ -74,8 +115,11 @@ public class EnemyController : MonoBehaviour
         }
         if(col != null)
         {
-            col.enabled = false;    
+            col.enabled = false;
         }
+
+        // Lanzamos el efecto de muerte (explosión y mancha) si el enemigo tiene uno.
+        if (TryGetComponent(out EnemyDeathFX deathFX)) deathFX.Play();
 
         Destroy(gameObject, destroyDelay);
     }
@@ -85,6 +129,18 @@ public class EnemyController : MonoBehaviour
 
     private void Update()
     {
+        // Si la vida llegó a 0 por cualquier vía (fuego, charcos...), muere.
+        if (!IsDead && enemyLife <= 0f)
+        {
+            Die();
+            return;
+        }
+
+        // Caminar o quieto según la velocidad del agente.
+        if (!IsDead && agent != null && agent.enabled && HasParam(speedParam, AnimatorControllerParameterType.Float))
+        {
+            animator.SetFloat(speedParam, agent.velocity.magnitude);
+        }
 
         //if the value on enemy's slider is different from current enemy's life, update the value. 
         if (enemyLifeSlider.value != enemyLife)

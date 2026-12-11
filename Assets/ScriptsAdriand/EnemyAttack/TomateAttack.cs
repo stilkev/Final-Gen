@@ -42,6 +42,7 @@ public class TomateAttack : EnemyAttack
     {
         IsAttacking = true;
         tomateSounds?.PlayVomitAttack();
+        PlayAttackAnimation();
         Vector3 target = GroundPointBelow(player.position);
 
         activeMarker = warningIndicatorPrefab != null
