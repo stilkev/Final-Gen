@@ -5,18 +5,15 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/AnaScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
-    path: Assets/Scenes/AnaScene2.unity
-    guid: 1ac03267a68051b49919337dfb428547
+  - enabled: 1
+    path: Assets/Scenes/CamiloScene.unity
+    guid: 24f00ff833630384b8dae2ce971bfd69
   - enabled: 1
     path: Assets/Scenes/MainScene.unity
     guid: 91e1b2aac5fc0204eb1dfe6254b78531
   - enabled: 1
-    path: Assets/Scenes/CamiloScene.unity
-    guid: 24f00ff833630384b8dae2ce971bfd69
+    path: Assets/Scenes/LevelConUI.unity
+    guid: 1f4d68e10dfa1354e9bbaab76b9ba251
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

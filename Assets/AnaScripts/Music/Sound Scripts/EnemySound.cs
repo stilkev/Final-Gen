@@ -19,6 +19,16 @@ public abstract class EnemySoundsBase : MonoBehaviour
     {
         if (clip == null) return;
         // Evita que el sonido se corte cuando EnemyController.Die() hace Destroy()
-        AudioSource.PlayClipAtPoint(clip, transform.position, volume);
+        // y respeta el AudioMixerGroup del enemigo.
+        GameObject tempGo = new GameObject($"TempAudio_{clip.name}");
+        tempGo.transform.position = transform.position;
+        AudioSource tempSource = tempGo.AddComponent<AudioSource>();
+        tempSource.clip = clip;
+        tempSource.volume = volume;
+        tempSource.spatialBlend = 1f;
+        if (audioSource != null)
+            tempSource.outputAudioMixerGroup = audioSource.outputAudioMixerGroup;
+        tempSource.Play();
+        Destroy(tempGo, clip.length + 0.1f);
     }
 }

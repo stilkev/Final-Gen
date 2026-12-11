@@ -11,6 +11,9 @@ public class ErrorMenuManager : MonoBehaviour
     [SerializeField] private Button restartButton;
     [SerializeField] private Button exitButton;
 
+    [Header("Scene Mode")]
+    [SerializeField] private bool returnToCurrentSceneMainMenu = false;
+
     private const string MainMenuScene = "CamiloScene";
 
     private bool isChangingScene = false;
@@ -64,7 +67,11 @@ public class ErrorMenuManager : MonoBehaviour
         if (isChangingScene)
             return;
 
-        ChangeScene(MainMenuScene, false);
+        string targetScene = returnToCurrentSceneMainMenu
+            ? SceneManager.GetActiveScene().name
+            : MainMenuScene;
+
+        ChangeScene(targetScene, false);
     }
 
     private void ChangeScene(string sceneName, bool isRestart)
@@ -83,6 +90,8 @@ public class ErrorMenuManager : MonoBehaviour
         }
 
         isChangingScene = true;
+        MenuManager.SkipMainMenuOnLoad = isRestart;
+        WaveManager.CurrentWave = 0;
 
         if (menuAudio != null)
         {

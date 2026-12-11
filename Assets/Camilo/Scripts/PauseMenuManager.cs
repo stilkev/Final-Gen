@@ -35,6 +35,7 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private UnityEvent onResumeGame = new UnityEvent();
     [SerializeField] private UnityEvent onRestartGame = new UnityEvent();
     [SerializeField] private UnityEvent onExitGame = new UnityEvent();
+    [SerializeField] private GameObject mainMenuToReturn;
 
     private void OnEnable()
     {
@@ -176,6 +177,8 @@ public class PauseMenuManager : MonoBehaviour
         Time.timeScale = 1f;
         onRestartGame.Invoke();
 
+        MenuManager.SkipMainMenuOnLoad = true;
+        WaveManager.CurrentWave = 0;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -183,11 +186,21 @@ public class PauseMenuManager : MonoBehaviour
     {
         menuAudio?.PlayBack();
         onExitGame.Invoke();
-        Time.timeScale = 1f;
 
         pauseMenuRoot.SetActive(false);
+        WaveManager.CurrentWave = 0;
+
+        if (mainMenuToReturn != null)
+        {
+            MenuManager.SkipMainMenuOnLoad = false;
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            return;
+        }
+
+        MenuManager.SkipMainMenuOnLoad = false;
+        Time.timeScale = 1f;
         SceneManager.LoadScene("CamiloScene", LoadSceneMode.Single);
-        
     }
 
     private void SetPanelState(GameObject panel, bool active, string fieldName)

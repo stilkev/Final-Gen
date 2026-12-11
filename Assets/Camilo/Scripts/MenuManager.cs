@@ -31,10 +31,49 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject soundPanel;
     [SerializeField] private GameObject informationPanel;
 
+    [Header("Scene Mode")]
+    [SerializeField] private bool playInCurrentScene = false;
+    [SerializeField] private GameObject[] gameplayHUDs;
+
+    public static bool SkipMainMenuOnLoad { get; set; } = false;
+
+    private void Awake()
+    {
+        if (!playInCurrentScene) return;
+
+        if (SkipMainMenuOnLoad)
+        {
+            SkipMainMenuOnLoad = false;
+            SetGameplayHUDsActive(true);
+            Time.timeScale = 1f;
+            gameObject.SetActive(false);
+            return;
+        }
+
+        if (gameObject.activeSelf)
+        {
+            SetGameplayHUDsActive(false);
+            Time.timeScale = 0f;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (playInCurrentScene && !SkipMainMenuOnLoad)
+        {
+            SetGameplayHUDsActive(false);
+        }
+    }
+
     private void Start()
     {
         RegisterButtons();
         InitializeMenu();
+        if (playInCurrentScene && gameObject.activeInHierarchy)
+        {
+            SetGameplayHUDsActive(false);
+            Time.timeScale = 0f;
+        }
     }
 
     private void RegisterButtons()
@@ -69,7 +108,27 @@ public class MenuManager : MonoBehaviour
     {
         menuAudio?.PlayStart();
 
-        SceneManager.LoadScene("MainScene");
+        if (playInCurrentScene)
+        {
+            SetGameplayHUDsActive(true);
+            Time.timeScale = 1f;
+            gameObject.SetActive(false);
+            return;
+        }
+
+        SkipMainMenuOnLoad = true;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("AnaScene3");
+    }
+
+    private void SetGameplayHUDsActive(bool active)
+    {
+        if (gameplayHUDs == null) return;
+        foreach (var hud in gameplayHUDs)
+        {
+            if (hud != null)
+                hud.SetActive(active);
+        }
     }
 
     public void ShowMainMenu()

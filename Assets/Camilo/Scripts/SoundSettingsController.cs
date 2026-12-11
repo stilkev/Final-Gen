@@ -32,6 +32,14 @@ public class SoundSettingsController : MonoBehaviour
         ApplySavedVolumes();
     }
 
+    public static void ApplySavedVolumesToMixer(AudioMixer mixer)
+    {
+        if (mixer == null) return;
+        ApplyMixerFloat(mixer, KeyMaster, PlayerPrefs.GetFloat(KeyMaster, 1f));
+        ApplyMixerFloat(mixer, KeyMusic, PlayerPrefs.GetFloat(KeyMusic, 1f));
+        ApplyMixerFloat(mixer, KeySFX, PlayerPrefs.GetFloat(KeySFX, 1f));
+    }
+
     private void OnEnable()
     {
         ApplySavedVolumes();
@@ -72,9 +80,14 @@ public class SoundSettingsController : MonoBehaviour
 
     private void ApplyMixerFloat(string paramName, float linearValue)
     {
-        if (mainMixer == null) return;
+        ApplyMixerFloat(mainMixer, paramName, linearValue);
+    }
+
+    private static void ApplyMixerFloat(AudioMixer mixer, string paramName, float linearValue)
+    {
+        if (mixer == null) return;
         float dB = linearValue <= 0.0001f ? -80f : Mathf.Log10(Mathf.Clamp01(linearValue)) * 20f;
-        mainMixer.SetFloat(paramName, dB);
+        mixer.SetFloat(paramName, dB);
     }
 
     private void OnDestroy()
