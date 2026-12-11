@@ -102,7 +102,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7929892465778939777}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: b6abfce6e3cb0334dbab5d90fa9602d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -142,7 +142,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 1
+  m_CollisionDetection: 2
 --- !u!114 &-239832858779860543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,6 +170,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CutleryPickup
   cutleryType: 2
   player: {fileID: 0}
+  ringBaseScale: 1.45
+  ringPulseAmount: 0.18
+  ringPulseSpeed: 3.2
+  ringColor: {r: 1, g: 0.78, b: 0.2, a: 0.85}
 --- !u!1001 &1205828545544817440
 PrefabInstance:
   m_ObjectHideFlags: 0
