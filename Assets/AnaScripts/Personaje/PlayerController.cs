@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] private GameObject VictoryScreen;
     //Player stats 
     public float freshness = 100;
     private float speed = 5f;
@@ -53,6 +54,7 @@ public class PlayerController : MonoBehaviour
     private float spawnForwardOffset = 1.5f;
 
     private PlayerSounds playerSounds;
+    private static Vector3? baseGravity;
 
     private void Start()
     {
@@ -61,13 +63,21 @@ public class PlayerController : MonoBehaviour
 
         rb = GetComponent<Rigidbody>();
         playerCollider = GetComponent<Collider>();
-        Physics.gravity *= gravityModifier;
+        if (!baseGravity.HasValue)
+            baseGravity = Physics.gravity;
+        Physics.gravity = baseGravity.Value * gravityModifier;
 
         //Enable player's actions seated on Unity.
         walkAction.Enable();
         jumpAction.Enable();
 
         IgnoreCeilingObjects();
+    }
+
+    private void OnDestroy()
+    {
+        walkAction.Disable();
+        jumpAction.Disable();
     }
 
     void IgnoreCeilingObjects()
@@ -86,6 +96,8 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
+
         Freshness(); //Line 67
         Walk(); //Line 80 
         Jump(); //Line 106
@@ -103,6 +115,15 @@ public class PlayerController : MonoBehaviour
         if (freshnessSlider.value != freshness)
         {
             freshnessSlider.value = freshness;
+        }
+
+        //Defeat condition
+        if (freshness <= 0)
+        {
+            Debug.Log("Game Over");
+            Time.timeScale = 0f; //Pauses the game.
+            VictoryScreen.SetActive(true);
+            
         }
     }
 

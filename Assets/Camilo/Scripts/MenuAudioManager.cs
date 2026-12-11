@@ -15,6 +15,14 @@ public class MenuAudioManager : MonoBehaviour
     [SerializeField] private AudioClip pauseSound;
     [SerializeField] private AudioClip resumeSound;
 
+    private void Start()
+    {
+        if (musicSource != null && musicSource.outputAudioMixerGroup != null)
+            SoundSettingsController.ApplySavedVolumesToMixer(musicSource.outputAudioMixerGroup.audioMixer);
+        else if (sfxSource != null && sfxSource.outputAudioMixerGroup != null)
+            SoundSettingsController.ApplySavedVolumesToMixer(sfxSource.outputAudioMixerGroup.audioMixer);
+    }
+
     public void PlayHover()
     {
         PlaySFX(hoverSound);

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 /// <summary>
 /// Manages adaptive, beat-synchronized music across waves in AnaScene3.
@@ -10,6 +11,7 @@ public class WaveMusicManager : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private WaveManager waveManager;
+    [SerializeField] private AudioMixerGroup musicMixerGroup;
 
     [Header("Wave Music Clips (Order: Wave 1, Wave 2, Wave 3)")]
     [SerializeField] private AudioClip[] waveClips = new AudioClip[3];
@@ -58,6 +60,7 @@ public class WaveMusicManager : MonoBehaviour
             child.transform.SetParent(transform, false);
 
             AudioSource src = child.AddComponent<AudioSource>();
+            src.outputAudioMixerGroup = musicMixerGroup;
             src.clip = waveClips[i];
             src.playOnAwake = false;
             src.loop = true;

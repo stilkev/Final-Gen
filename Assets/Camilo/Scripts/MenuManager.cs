@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject creditsMenu;
     [SerializeField] private GameObject optionsMenu;
+    [SerializeField] private GameObject instructionsMenu;
 
     [Header("Main Menu Buttons")]
     [SerializeField] private Button buttonPlay;
@@ -29,10 +31,49 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject soundPanel;
     [SerializeField] private GameObject informationPanel;
 
+    [Header("Scene Mode")]
+    [SerializeField] private bool playInCurrentScene = false;
+    [SerializeField] private GameObject[] gameplayHUDs;
+
+    public static bool SkipMainMenuOnLoad { get; set; } = false;
+
+    private void Awake()
+    {
+        if (!playInCurrentScene) return;
+
+        if (SkipMainMenuOnLoad)
+        {
+            SkipMainMenuOnLoad = false;
+            SetGameplayHUDsActive(true);
+            Time.timeScale = 1f;
+            gameObject.SetActive(false);
+            return;
+        }
+
+        if (gameObject.activeSelf)
+        {
+            SetGameplayHUDsActive(false);
+            Time.timeScale = 0f;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (playInCurrentScene && !SkipMainMenuOnLoad)
+        {
+            SetGameplayHUDsActive(false);
+        }
+    }
+
     private void Start()
     {
         RegisterButtons();
         InitializeMenu();
+        if (playInCurrentScene && gameObject.activeInHierarchy)
+        {
+            SetGameplayHUDsActive(false);
+            Time.timeScale = 0f;
+        }
     }
 
     private void RegisterButtons()
@@ -48,14 +89,18 @@ public class MenuManager : MonoBehaviour
             returnOptionsButton.onClick.AddListener(ShowMainMenu);
         }
 
-        soundOptionsButton.onClick.AddListener(ShowSoundPanel);
-        informationOptionsButton.onClick.AddListener(ShowInformationPanel);
+        if (soundOptionsButton != null)
+            soundOptionsButton.onClick.AddListener(ShowSoundPanel);
+
+        if (informationOptionsButton != null)
+            informationOptionsButton.onClick.AddListener(ShowInstructionsMenu);
     }
 
     private void InitializeMenu()
     {
         creditsMenu.SetActive(false);
         optionsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(false);
         mainMenu.SetActive(true);
     }
 
@@ -63,7 +108,27 @@ public class MenuManager : MonoBehaviour
     {
         menuAudio?.PlayStart();
 
-        Debug.Log("Juego iniciando");
+        if (playInCurrentScene)
+        {
+            SetGameplayHUDsActive(true);
+            Time.timeScale = 1f;
+            gameObject.SetActive(false);
+            return;
+        }
+
+        SkipMainMenuOnLoad = true;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("AnaScene3");
+    }
+
+    private void SetGameplayHUDsActive(bool active)
+    {
+        if (gameplayHUDs == null) return;
+        foreach (var hud in gameplayHUDs)
+        {
+            if (hud != null)
+                hud.SetActive(active);
+        }
     }
 
     public void ShowMainMenu()
@@ -72,6 +137,7 @@ public class MenuManager : MonoBehaviour
 
         creditsMenu.SetActive(false);
         optionsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(false);
         mainMenu.SetActive(true);
     }
 
@@ -81,6 +147,7 @@ public class MenuManager : MonoBehaviour
 
         mainMenu.SetActive(false);
         optionsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(false);
         creditsMenu.SetActive(true);
     }
 
@@ -90,9 +157,20 @@ public class MenuManager : MonoBehaviour
 
         mainMenu.SetActive(false);
         creditsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(false);
         optionsMenu.SetActive(true);
 
         ActivateSoundPanel();
+    }
+
+    public void ShowInstructionsMenu()
+    {
+        menuAudio?.PlayClick();
+
+        mainMenu.SetActive(false);
+        creditsMenu.SetActive(false);
+        optionsMenu.SetActive(false);
+        if (instructionsMenu != null) instructionsMenu.SetActive(true);
     }
 
     public void ShowSoundPanel()
@@ -137,6 +215,6 @@ public class MenuManager : MonoBehaviour
             soundOptionsButton.onClick.RemoveListener(ShowSoundPanel);
 
         if (informationOptionsButton != null)
-            informationOptionsButton.onClick.RemoveListener(ShowInformationPanel);
+            informationOptionsButton.onClick.RemoveListener(ShowInstructionsMenu);
     }
 }

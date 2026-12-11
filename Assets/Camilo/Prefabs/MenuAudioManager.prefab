@@ -374,5 +374,5 @@ MonoBehaviour:
   clickSound: {fileID: 8300000, guid: 6cc7a8cf8491a1447bec367e483a98ed, type: 3}
   backSound: {fileID: 8300000, guid: 5076f4adfdc025c44b4e602f17269211, type: 3}
   playSound: {fileID: 8300000, guid: 710cc17e3e1d69747af4c1e7721c539e, type: 3}
-  pauseSound: {fileID: 8300000, guid: 79a53433167fb18489dd37831a08646c, type: 3}
-  resumeSound: {fileID: 8300000, guid: 5c491390d20523446919784ea6c86b57, type: 3}
+  pauseSound: {fileID: 8300000, guid: 1ea6b9a1e4f75244bb7d4315f5132814, type: 3}
+  resumeSound: {fileID: 8300000, guid: 73698fee6aeea6a4e9417ca8288a2d44, type: 3}
