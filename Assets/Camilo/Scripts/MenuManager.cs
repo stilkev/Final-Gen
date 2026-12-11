@@ -36,6 +36,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject[] gameplayHUDs;
 
     public static bool SkipMainMenuOnLoad { get; set; } = false;
+    public static bool OpenCreditsOnLoad { get; set; } = false;
 
     private void Awake()
     {
@@ -101,6 +102,15 @@ public class MenuManager : MonoBehaviour
         creditsMenu.SetActive(false);
         optionsMenu.SetActive(false);
         if (instructionsMenu != null) instructionsMenu.SetActive(false);
+
+        if (OpenCreditsOnLoad)
+        {
+            OpenCreditsOnLoad = false;
+            mainMenu.SetActive(false);
+            creditsMenu.SetActive(true);
+            return;
+        }
+
         mainMenu.SetActive(true);
     }
 

@@ -154,12 +154,6 @@ public class EnemyController : MonoBehaviour
             Die();
             return;
         }
-
-        if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
-        {
-            TakeDamage(10f);
-        }
-
         
     }
 }
